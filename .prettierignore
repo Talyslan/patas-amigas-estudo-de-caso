@@ -1,0 +1,8 @@
+node_modules
+.next
+pnpm-lock.yaml
+playwright-report
+test-results
+.opencode
+assistant-init-v7.7-generic.md
+tsconfig.json
