@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #17110f;
+  --color-ink-900: #241a17;
+  --color-ink-800: #2e221e;
+  --color-ink-700: #4a3a34;
+  --color-ink-500: #6f5e56;
+  --color-ink-300: #b4a69d;
+  --color-ink-200: #d8cec5;
+  --color-ink-100: #e7dfd7;
+  --color-ink-50: #f7f4ef;
+  --color-cream: #f6f3ee;
+  --color-sand-100: #efe7dc;
+  --color-sand-200: #e4d8c8;
+  --color-clay-700: #7a3722;
+  --color-clay-600: #94442a;
+  --color-clay-500: #b3562f;
+  --color-clay-400: #c97148;
+  --color-clay-200: #ebd2c2;
+  --color-clay-100: #f5e7dc;
+  --color-ochre-500: #d09a3e;
+  --color-ochre-200: #f0ddb6;
+  --color-moss-600: #4f6b3a;
+  --color-moss-400: #8fa76d;
+  --color-moss-100: #e4ead9;
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --radius-card: 0.5rem;
+  --radius-pill: 9999px;
+  --shadow-editorial: 0 16px 36px -20px rgb(23 17 15 / 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+@utility surface-grain {
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgb(23 17 15 / 0.03) 0,
+      rgb(23 17 15 / 0.03) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgb(179 86 47 / 0.025) 0,
+      rgb(179 86 47 / 0.025) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
