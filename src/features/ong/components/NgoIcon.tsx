@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dog, Heart, PawPrint, ShieldCheck, Users } from "@phosphor-icons/react/dist/ssr";
-import type { NgoIconKey } from "@/features/ong/data/ngo";
+import type { NgoIconKey } from "@/features/ong/data/ngo/ngo";
 
 const icons: Record<NgoIconKey, ReactNode> = {
   dog: <Dog size={28} weight="fill" aria-hidden="true" />,

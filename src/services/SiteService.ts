@@ -1,4 +1,4 @@
-import { siteContact } from "@/config/contact";
+import { siteContact } from "@/config/contact/contact";
 import {
   footerCommitment,
   footerCredit,
@@ -6,8 +6,8 @@ import {
   footerSocials,
   footerStatement,
   footerStudyNotice,
-} from "@/features/shell/data/footer";
-import { footerNavGroup, headerCta, primaryNav } from "@/features/shell/data/navigation";
+} from "@/features/shell/data/footer/footer";
+import { footerNavGroup, headerCta, primaryNav } from "@/features/shell/data/navigation/navigation";
 import {
   dogNotFoundTitle,
   notFoundCopy,
@@ -20,7 +20,7 @@ import {
   siteName,
   siteTagline,
   siteTitle,
-} from "@/features/shell/data/site";
+} from "@/features/shell/data/site/site";
 import { mockApiResponse } from "./mock-api";
 
 export type SiteInfo = {

@@ -1,4 +1,4 @@
-import { env } from "@/config/env";
+import { env } from "@/config/env/env";
 
 export async function mockApiResponse<T>(data: T): Promise<T> {
   const delay = env.NEXT_PUBLIC_MOCK_API_DELAY_MS;

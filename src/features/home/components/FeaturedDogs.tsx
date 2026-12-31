@@ -1,12 +1,12 @@
 import { SectionHeading } from "@/components/ui/components/SectionHeading";
-import { Carousel } from "@/components/ui/primitives/Carousel";
-import { Container } from "@/components/ui/primitives/Container";
-import { Link } from "@/components/ui/primitives/Link";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { Section } from "@/components/ui/primitives/Section";
+import { Carousel } from "@/components/ui/primitives/Carousel/Carousel";
+import { Container } from "@/components/ui/primitives/Container/Container";
+import { Link } from "@/components/ui/primitives/Link/Link";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import { Section } from "@/components/ui/primitives/Section/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { DogGridItem } from "@/features/dogs/components/DogGridItem";
-import type { HomeGallerySection } from "@/features/home/data/home";
+import { DogGridItem } from "@/features/dogs/components/DogGridItem/DogGridItem";
+import type { HomeGallerySection } from "@/features/home/data/home/home";
 import type { Dog } from "@/types/dog";
 
 type FeaturedDogsProps = {

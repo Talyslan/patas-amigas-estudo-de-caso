@@ -1,11 +1,11 @@
-import { Grid } from "@/components/ui/primitives/Grid";
+import { Grid } from "@/components/ui/primitives/Grid/Grid";
 import { Heading } from "@/components/ui/primitives/Heading";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { Paper } from "@/components/ui/primitives/Paper";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import { Paper } from "@/components/ui/primitives/Paper/Paper";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
 import { NgoIcon } from "@/features/ong/components/NgoIcon";
-import type { NgoCommitment } from "@/features/ong/data/ngo";
+import type { NgoCommitment } from "@/features/ong/data/ngo/ngo";
 
 type NgoCommitmentsProps = {
   commitments: NgoCommitment[];

@@ -5,13 +5,13 @@ import {
   ShieldCheck,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { FooterColumn } from "@/components/ui/components/FooterColumn";
-import { NavList } from "@/components/ui/components/NavList";
-import { SocialLinks } from "@/components/ui/components/SocialLinks";
+import { FooterColumn } from "@/components/ui/components/FooterColumn/FooterColumn";
+import { NavList } from "@/components/ui/components/NavList/NavList";
+import { SocialLinks } from "@/components/ui/components/SocialLinks/SocialLinks";
 import { Anchor } from "@/components/ui/primitives/Anchor";
-import { Badge } from "@/components/ui/primitives/Badge";
-import { Grid } from "@/components/ui/primitives/Grid";
-import { Paper } from "@/components/ui/primitives/Paper";
+import { Badge } from "@/components/ui/primitives/Badge/Badge";
+import { Grid } from "@/components/ui/primitives/Grid/Grid";
+import { Paper } from "@/components/ui/primitives/Paper/Paper";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
 import type { SiteChrome } from "@/services/SiteService";

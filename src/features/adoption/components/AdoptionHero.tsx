@@ -1,10 +1,10 @@
-import { Container } from "@/components/ui/primitives/Container";
+import { Container } from "@/components/ui/primitives/Container/Container";
 import { Heading } from "@/components/ui/primitives/Heading";
-import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
+import { MediaFrame } from "@/components/ui/primitives/MediaFrame/MediaFrame";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { AdoptionIntro } from "@/features/adoption/data/adoption";
+import type { AdoptionIntro } from "@/features/adoption/data/adoption/adoption";
 import type { LocalImage } from "@/types/media";
 
 type AdoptionHeroProps = {

@@ -1,11 +1,11 @@
 import { SectionHeading } from "@/components/ui/components/SectionHeading";
-import { Container } from "@/components/ui/primitives/Container";
-import { Link } from "@/components/ui/primitives/Link";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { Section } from "@/components/ui/primitives/Section";
+import { Container } from "@/components/ui/primitives/Container/Container";
+import { Link } from "@/components/ui/primitives/Link/Link";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import { Section } from "@/components/ui/primitives/Section/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { AdoptionStepsGrid } from "@/features/adoption/components/AdoptionStepsGrid";
-import type { AdoptionIntro, AdoptionStep } from "@/features/adoption/data/adoption";
+import type { AdoptionIntro, AdoptionStep } from "@/features/adoption/data/adoption/adoption";
 import type { NavLink } from "@/types/navigation";
 
 type AdoptionTeaserProps = {

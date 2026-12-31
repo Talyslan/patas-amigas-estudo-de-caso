@@ -1,5 +1,5 @@
 import { NotFoundDocumentTitle } from "@/features/shell/components/NotFoundDocumentTitle";
-import { NotFoundPage } from "@/features/shell/components/NotFoundPage";
+import { NotFoundPage } from "@/features/shell/components/NotFoundPage/NotFoundPage";
 import { siteService } from "@/services";
 
 export default async function NotFound() {

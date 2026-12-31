@@ -5,7 +5,7 @@ import {
   dogs,
   dogSlugs,
   getDogBySlug,
-} from "@/features/dogs/data/dogs";
+} from "@/features/dogs/data/dogs/dogs";
 import type {
   DogListingBanner as DogListingBannerData,
   DogListingCopy,

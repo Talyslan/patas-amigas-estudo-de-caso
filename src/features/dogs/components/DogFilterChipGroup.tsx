@@ -1,4 +1,4 @@
-import { Link } from "@/components/ui/primitives/Link";
+import { Link } from "@/components/ui/primitives/Link/Link";
 import { Nav } from "@/components/ui/primitives/Nav";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DogDetailPage } from "@/features/dogs/components/DogDetailPage";
+import { DogDetailPage } from "@/features/dogs/components/DogDetailPage/DogDetailPage";
 import { dogService, siteService } from "@/services";
 
 type DogPageProps = {

@@ -1,7 +1,7 @@
 import { Anchor } from "@/components/ui/primitives/Anchor";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { FooterCredit as FooterCreditData } from "@/features/shell/data/footer";
+import type { FooterCredit as FooterCreditData } from "@/features/shell/data/footer/footer";
 
 type FooterCreditProps = {
   credit: FooterCreditData;

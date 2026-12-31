@@ -1,15 +1,15 @@
-import { Container } from "@/components/ui/primitives/Container";
+import { Container } from "@/components/ui/primitives/Container/Container";
 import { Heading } from "@/components/ui/primitives/Heading";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { Section } from "@/components/ui/primitives/Section";
-import { SplitLayout } from "@/components/ui/primitives/SplitLayout";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import { Section } from "@/components/ui/primitives/Section/Section";
+import { SplitLayout } from "@/components/ui/primitives/SplitLayout/SplitLayout";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { DogFilters } from "@/features/dogs/components/DogFilters";
-import { DogResults } from "@/features/dogs/components/DogResults";
-import { DogSearchForm } from "@/features/dogs/components/DogSearchForm";
+import { DogFilters } from "@/features/dogs/components/DogFilters/DogFilters";
+import { DogResults } from "@/features/dogs/components/DogResults/DogResults";
+import { DogSearchForm } from "@/features/dogs/components/DogSearchForm/DogSearchForm";
 import type { DogListingCopy } from "@/features/dogs/data/dog-copy";
-import type { DogListParams } from "@/features/dogs/lib/dog-params";
-import { DOG_RESULTS_ID } from "@/features/dogs/lib/results-anchor";
+import type { DogListParams } from "@/features/dogs/lib/dog-params/dog-params";
+import { DOG_RESULTS_ID } from "@/features/dogs/lib/results-anchor/results-anchor";
 import type { Dog } from "@/types/dog";
 
 type DogListingContentProps = {

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { ChatCircleText, ClipboardText, HouseLine } from "@phosphor-icons/react/dist/ssr";
-import { AdoptionStepCard } from "@/components/ui/components/AdoptionStepCard";
-import { Grid } from "@/components/ui/primitives/Grid";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import type { AdoptionIconKey, AdoptionStep } from "@/features/adoption/data/adoption";
+import { AdoptionStepCard } from "@/components/ui/components/AdoptionStepCard/AdoptionStepCard";
+import { Grid } from "@/components/ui/primitives/Grid/Grid";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import type { AdoptionIconKey, AdoptionStep } from "@/features/adoption/data/adoption/adoption";
 
 const stepIcons: Record<AdoptionIconKey, ReactNode> = {
   clipboard: <ClipboardText size={24} weight="fill" aria-hidden="true" />,

@@ -1,14 +1,14 @@
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { Anchor } from "@/components/ui/primitives/Anchor";
-import { Container } from "@/components/ui/primitives/Container";
+import { Container } from "@/components/ui/primitives/Container/Container";
 import { Heading } from "@/components/ui/primitives/Heading";
-import { Link } from "@/components/ui/primitives/Link";
-import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
+import { Link } from "@/components/ui/primitives/Link/Link";
+import { MediaFrame } from "@/components/ui/primitives/MediaFrame/MediaFrame";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { HomeCta as HomeCtaData } from "@/features/home/data/home";
-import { adoptionWhatsAppHref } from "@/lib/whatsapp";
+import type { HomeCta as HomeCtaData } from "@/features/home/data/home/home";
+import { adoptionWhatsAppHref } from "@/lib/whatsapp/whatsapp";
 
 type HomeCtaProps = {
   cta: HomeCtaData;

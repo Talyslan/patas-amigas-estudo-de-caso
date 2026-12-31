@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AdoptionPage } from "@/features/adoption/components/AdoptionPage";
+import { AdoptionPage } from "@/features/adoption/components/AdoptionPage/AdoptionPage";
 import { adoptionService, siteService } from "@/services";
 
 export async function generateMetadata(): Promise<Metadata> {

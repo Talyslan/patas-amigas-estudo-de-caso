@@ -1,13 +1,13 @@
 import { ArrowDown, PawPrint, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
-import { Badge } from "@/components/ui/primitives/Badge";
-import { Container } from "@/components/ui/primitives/Container";
+import { Badge } from "@/components/ui/primitives/Badge/Badge";
+import { Container } from "@/components/ui/primitives/Container/Container";
 import { Heading } from "@/components/ui/primitives/Heading";
-import { Link } from "@/components/ui/primitives/Link";
-import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
+import { Link } from "@/components/ui/primitives/Link/Link";
+import { MediaFrame } from "@/components/ui/primitives/MediaFrame/MediaFrame";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { HomeHero } from "@/features/home/data/home";
+import type { HomeHero } from "@/features/home/data/home/home";
 
 type HeroProps = {
   hero: HomeHero;

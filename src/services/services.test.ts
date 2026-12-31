@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siteContact } from "@/config/contact";
+import { siteContact } from "@/config/contact/contact";
 import {
   adoptionFinalCta,
   adoptionGuidance,
@@ -7,21 +7,21 @@ import {
   adoptionIntro,
   adoptionSteps,
   adoptionStepsHeading,
-} from "@/features/adoption/data/adoption";
+} from "@/features/adoption/data/adoption/adoption";
 import {
   dogDetailCopy,
   dogListingBanner,
   dogListingCopy,
   dogs,
   dogSlugs,
-} from "@/features/dogs/data/dogs";
+} from "@/features/dogs/data/dogs/dogs";
 import {
   homeCta,
   homeGallery,
   homeHero,
   homeStatement,
   homeTeasers,
-} from "@/features/home/data/home";
+} from "@/features/home/data/home/home";
 import {
   ngoCommitments,
   ngoCommunityCta,
@@ -31,7 +31,7 @@ import {
   ngoStats,
   ngoStatsHeading,
   ngoStoryHeading,
-} from "@/features/ong/data/ngo";
+} from "@/features/ong/data/ngo/ngo";
 import {
   footerCommitment,
   footerCredit,
@@ -39,8 +39,8 @@ import {
   footerSocials,
   footerStatement,
   footerStudyNotice,
-} from "@/features/shell/data/footer";
-import { footerNavGroup, headerCta, primaryNav } from "@/features/shell/data/navigation";
+} from "@/features/shell/data/footer/footer";
+import { footerNavGroup, headerCta, primaryNav } from "@/features/shell/data/navigation/navigation";
 import {
   dogNotFoundTitle,
   notFoundCopy,
@@ -53,7 +53,7 @@ import {
   siteName,
   siteTagline,
   siteTitle,
-} from "@/features/shell/data/site";
+} from "@/features/shell/data/site/site";
 import {
   adoptionService,
   dogService,

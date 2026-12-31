@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Container } from "@/components/ui/primitives/Container";
+import { Container } from "@/components/ui/primitives/Container/Container";
 
 const footerShellVariants = cva("w-full", {
   variants: {

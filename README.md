@@ -61,7 +61,7 @@ src/
 │  └─ ui/
 │     ├─ primitives/       L1 — HTML nativo, variantes e estilo
 │     └─ components/       L2 — composição de primitivos
-├─ config/                 contato único do site e envs tipadas (env.ts)
+├─ config/                 contato e envs tipadas (pastas contact/ e env/)
 ├─ features/
 │  ├─ home/                seções da landing page
 │  ├─ dogs/                catálogo, filtros, paginação, favoritos e detalhe

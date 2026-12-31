@@ -7,8 +7,8 @@ import {
   ngoStats,
   ngoStatsHeading,
   ngoStoryHeading,
-} from "@/features/ong/data/ngo";
-import type { NgoCommitment, NgoContent, NgoStat } from "@/features/ong/data/ngo";
+} from "@/features/ong/data/ngo/ngo";
+import type { NgoCommitment, NgoContent, NgoStat } from "@/features/ong/data/ngo/ngo";
 import type { LocalImage } from "@/types/media";
 import { mockApiResponse } from "./mock-api";
 

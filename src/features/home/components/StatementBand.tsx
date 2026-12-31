@@ -1,7 +1,7 @@
 import { Heading } from "@/components/ui/primitives/Heading";
-import { Container } from "@/components/ui/primitives/Container";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { Section } from "@/components/ui/primitives/Section";
+import { Container } from "@/components/ui/primitives/Container/Container";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
+import { Section } from "@/components/ui/primitives/Section/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
 
 type StatementBandProps = {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DogListingBanner } from "@/features/dogs/components/DogListingBanner";
 import { DogListingContent } from "@/features/dogs/components/DogListingContent";
-import { DogListingRoute } from "@/features/dogs/components/DogListingRoute";
+import { DogListingRoute } from "@/features/dogs/components/DogListingRoute/DogListingRoute";
 import { dogService, siteService } from "@/services";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NgoPage } from "@/features/ong/components/NgoPage";
+import { NgoPage } from "@/features/ong/components/NgoPage/NgoPage";
 import { ngoService, siteService } from "@/services";
 
 export async function generateMetadata(): Promise<Metadata> {

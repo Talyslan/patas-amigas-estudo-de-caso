@@ -5,8 +5,8 @@ import {
   adoptionIntro,
   adoptionSteps,
   adoptionStepsHeading,
-} from "@/features/adoption/data/adoption";
-import type { AdoptionIntro, AdoptionStep } from "@/features/adoption/data/adoption";
+} from "@/features/adoption/data/adoption/adoption";
+import type { AdoptionIntro, AdoptionStep } from "@/features/adoption/data/adoption/adoption";
 import type { LocalImage } from "@/types/media";
 import { mockApiResponse } from "./mock-api";
 

@@ -1,8 +1,8 @@
-import { StatCard } from "@/components/ui/components/StatCard";
-import { Grid } from "@/components/ui/primitives/Grid";
-import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
+import { StatCard } from "@/components/ui/components/StatCard/StatCard";
+import { Grid } from "@/components/ui/primitives/Grid/Grid";
+import { MotionReveal } from "@/components/ui/primitives/MotionReveal/MotionReveal";
 import { NgoIcon } from "@/features/ong/components/NgoIcon";
-import type { NgoStat } from "@/features/ong/data/ngo";
+import type { NgoStat } from "@/features/ong/data/ngo/ngo";
 
 type StatsGridProps = {
   stats: NgoStat[];

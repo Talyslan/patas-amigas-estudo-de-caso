@@ -4,8 +4,8 @@ import {
   homeHero,
   homeStatement,
   homeTeasers,
-} from "@/features/home/data/home";
-import type { HomeCta, HomeGallerySection, HomeHero } from "@/features/home/data/home";
+} from "@/features/home/data/home/home";
+import type { HomeCta, HomeGallerySection, HomeHero } from "@/features/home/data/home/home";
 import { mockApiResponse } from "./mock-api";
 
 export type HomeTeasers = typeof homeTeasers;
