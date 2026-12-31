@@ -17,18 +17,18 @@ Landing page editorial para adoção responsável de cães, inspirada no site da
 
 ## Stack
 
-| Camada | Tecnologia |
-| --- | --- |
-| Framework | Next.js 16 (App Router) + React 19 |
-| Linguagem | TypeScript strict |
-| Estilo | Tailwind CSS v4 + tokens próprios |
+| Camada      | Tecnologia                                        |
+| ----------- | ------------------------------------------------- |
+| Framework   | Next.js 16 (App Router) + React 19                |
+| Linguagem   | TypeScript strict                                 |
+| Estilo      | Tailwind CSS v4 + tokens próprios                 |
 | Componentes | shadcn/ui (primitivos em árvore) + Phosphor Icons |
-| Animação | Motion + Lenis |
-| Carrossel | Swiper |
-| Estado | Zustand (persistência de favoritos) |
-| Testes | Vitest + React Testing Library + Playwright |
-| Qualidade | ESLint 9 + Prettier |
-| Ambiente | Docker / Docker Compose (Node 24) + pnpm |
+| Animação    | Motion + Lenis                                    |
+| Carrossel   | Swiper                                            |
+| Estado      | Zustand (persistência de favoritos)               |
+| Testes      | Vitest + React Testing Library + Playwright       |
+| Qualidade   | ESLint 9 + Prettier                               |
+| Ambiente    | Docker / Docker Compose (Node 24) + pnpm          |
 
 ## Arquitetura
 
@@ -94,17 +94,25 @@ docker compose build web
 
 ### Scripts
 
-| Script | Descrição |
-| --- | --- |
-| `pnpm dev` | Servidor de desenvolvimento |
-| `pnpm build` | Build de produção (executa `prebuild` = lint) |
-| `pnpm start` | Servidor de produção |
-| `pnpm lint` | ESLint com gate de camadas |
-| `pnpm typecheck` | Checagem de tipos (`tsc --noEmit`) |
-| `pnpm test` | Testes unitários com Vitest |
-| `pnpm test:e2e` | Testes end-to-end com Playwright |
-| `pnpm format` / `pnpm format:check` | Formatação com Prettier |
-| `pnpm verify` | `lint` + `typecheck` + `test` + build de produção |
+| Script                              | Descrição                                                                   |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| `pnpm dev`                          | Servidor de desenvolvimento                                                 |
+| `pnpm build`                        | Build de produção com export estático em `out/` (executa `prebuild` = lint) |
+| `pnpm start`                        | Serve o export estático de `out/` em `http://localhost:3000`                |
+| `pnpm lint`                         | ESLint com gate de camadas                                                  |
+| `pnpm typecheck`                    | Checagem de tipos (`tsc --noEmit`)                                          |
+| `pnpm test`                         | Testes unitários com Vitest                                                 |
+| `pnpm test:e2e`                     | Testes end-to-end com Playwright                                            |
+| `pnpm format` / `pnpm format:check` | Formatação com Prettier                                                     |
+| `pnpm verify`                       | `lint` + `typecheck` + `test` + build de produção                           |
+
+## Deploy (GitHub Pages)
+
+O site é um export estático (`output: "export"`) publicado no GitHub Pages pelo workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+
+- **Pull requests**: rodam lint, typecheck, testes unitários e build estático sem deploy.
+- **Push em `main` / execução manual**: repetem a validação e publicam o conteúdo de `out/` via GitHub Pages Actions.
+- O domínio customizado é declarado em `public/CNAME` e configurado nas GitHub Pages settings.
 
 ## Testes e qualidade
 
