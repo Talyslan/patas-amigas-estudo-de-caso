@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
-import { bodyFont, displayFont } from "@/app/fonts";
-import { RootDocument } from "@/components/ui/primitives/RootDocument";
 import { SmoothScroll } from "@/components/ui/primitives/SmoothScroll/SmoothScroll";
-import { siteService } from "@/services";
+import { RootDocument } from "@/components/ui/primitives/RootDocument";
+import { bodyFont, displayFont } from "./fonts";
+import "./globals.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return siteService.getMetadata();
-}
+export const metadata: Metadata = {
+  title: "Patas Amigas — ONG de adoção de cães",
+  description:
+    "Conheça os cães resgatados pela ONG Patas Amigas e encontre o companheiro perfeito para adotar com responsabilidade.",
+};
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <RootDocument fontVariables={`${displayFont.variable} ${bodyFont.variable}`}>
       <SmoothScroll />

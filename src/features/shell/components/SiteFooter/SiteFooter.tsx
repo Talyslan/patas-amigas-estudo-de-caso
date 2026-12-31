@@ -9,33 +9,28 @@ import { Text } from "@/components/ui/primitives/Text";
 import { FooterColumns } from "@/features/shell/components/FooterColumns";
 import { FooterCredit } from "@/features/shell/components/FooterCredit";
 import { FooterStatement } from "@/features/shell/components/FooterStatement";
-import type { SiteChrome } from "@/services/SiteService";
 
-type SiteFooterProps = {
-  chrome: SiteChrome;
-};
+const siteName = "Patas Amigas";
 
-export function SiteFooter({ chrome }: SiteFooterProps) {
-  const { site, footer } = chrome;
-
+export function SiteFooter() {
   return (
     <FooterShell tone="dark" contained={false} spacing="none">
       <Section tone="dark" spacing="compact">
         <Container>
           <Stack gap="lg">
-            <FooterStatement statement={footer.statement} />
+            <FooterStatement />
             <Stack gap="lg">
-              <Link href={site.brand.href} variant="subtle" tone="dark" size="lg">
+              <Link href="/" variant="subtle" tone="dark" size="lg">
                 <Stack direction="row" gap="sm" align="center">
                   <Text as="span" size="lg" tone="clayLight" ariaHidden>
                     <PawPrint size={28} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="lg" weight="semibold" tone="inverted">
-                    {site.brand.label}
+                    {siteName}
                   </Text>
                 </Stack>
               </Link>
-              <FooterColumns chrome={chrome} />
+              <FooterColumns />
             </Stack>
             <Divider tone="inverted" />
             <Stack gap="md">
@@ -45,29 +40,29 @@ export function SiteFooter({ chrome }: SiteFooterProps) {
                     <PawPrint size={24} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="md" weight="semibold" tone="inverted">
-                    {site.brand.label}
+                    {siteName}
                   </Text>
                 </Stack>
                 <Stack direction="row" align="center" gap="sm">
                   <Text as="span" size="sm" tone="invertedMuted">
-                    {site.closing.prefix}
+                    Feito com
                   </Text>
                   <Text as="span" tone="clayLight" ariaHidden>
                     <Heart size={16} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="sm" tone="invertedMuted">
-                    {site.closing.suffix}
+                    para quem adota
                   </Text>
                 </Stack>
               </Stack>
               <Stack direction="responsive" justify="between" align="center" gap="sm">
                 <Text as="span" size="xs" tone="invertedMuted">
-                  {site.copyright}
+                  © 2026 Patas Amigas
                 </Text>
-                <FooterCredit credit={footer.credit} />
+                <FooterCredit />
               </Stack>
               <Text as="p" size="xs" tone="invertedMuted">
-                {footer.studyNotice}
+                Projeto de estudo — não é real. Estudo de caso inspirado em https://www.patasamigas.org.br/.
               </Text>
             </Stack>
           </Stack>

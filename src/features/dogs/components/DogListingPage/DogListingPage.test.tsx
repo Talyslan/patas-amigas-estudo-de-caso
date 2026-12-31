@@ -20,11 +20,11 @@ beforeEach(() => {
   replaceMock.mockClear();
 });
 
-const listingData = { dogs, copy: dogListingCopy, banner: dogListingBanner };
+const listingProps = { dogs, copy: dogListingCopy, banner: dogListingBanner };
 
 describe("DogListingPage component", () => {
   it("renders the listing banner, search, filters, heading and all results", () => {
-    const { container } = render(<DogListingPage params={{}} data={listingData} />);
+    const { container } = render(<DogListingPage params={{}} {...listingProps} />);
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Conheça nossos cães" }),
@@ -77,7 +77,7 @@ describe("DogListingPage component", () => {
   });
 
   it("ignores out-of-range pages and still renders all results", () => {
-    render(<DogListingPage params={{ pagina: 2 }} data={listingData} />);
+    render(<DogListingPage params={{ pagina: 2 }} {...listingProps} />);
 
     expect(screen.getByRole("status")).toHaveTextContent("12 cães encontrados");
     expect(screen.getAllByRole("article")).toHaveLength(12);
@@ -89,7 +89,7 @@ describe("DogListingPage component", () => {
   });
 
   it("reflects the search query, clears search and preserves q in filters", () => {
-    render(<DogListingPage params={{ q: "luna", pagina: 2 }} data={listingData} />);
+    render(<DogListingPage params={{ q: "luna", pagina: 2 }} {...listingProps} />);
 
     expect(screen.getByRole("searchbox", { name: "Buscar cães" })).toHaveValue("luna");
     expect(screen.getByRole("status")).toHaveTextContent("1 cão encontrado");
@@ -114,7 +114,7 @@ describe("DogListingPage component", () => {
 
   it("renders filtered results without a dialog or legacy adopt query links", () => {
     const { container } = render(
-      <DogListingPage params={{ porte: "pequeno" }} data={listingData} />,
+      <DogListingPage params={{ porte: "pequeno" }} {...listingProps} />,
     );
 
     expect(screen.getByRole("status")).toHaveTextContent("4 cães encontrados");

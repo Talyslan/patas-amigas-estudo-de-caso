@@ -8,8 +8,10 @@ import { SplitLayout } from "@/components/ui/primitives/SplitLayout/SplitLayout"
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
 import type { NgoContent } from "@/features/ong/data/ngo/ngo";
-import type { NgoImages } from "@/services/NgoService";
+import type { LocalImage } from "@/types/media";
 import type { NavLink } from "@/types/navigation";
+
+type NgoImages = Record<"hero" | "story" | "community", LocalImage>;
 
 type AboutTeaserProps = {
   content: NgoContent;

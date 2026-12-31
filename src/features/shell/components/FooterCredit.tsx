@@ -1,29 +1,22 @@
 import { Anchor } from "@/components/ui/primitives/Anchor";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { FooterCredit as FooterCreditData } from "@/features/shell/data/footer/footer";
 
-type FooterCreditProps = {
-  credit: FooterCreditData;
-};
-
-export function FooterCredit({ credit }: FooterCreditProps) {
+export function FooterCredit() {
   return (
-    <Stack direction="row" gap="sm" align="center" wrap>
+    <Stack direction="row" align="center" gap="xs" wrap>
       <Text as="span" size="xs" tone="invertedMuted">
-        {credit.prefix}
+        Criado por
       </Text>
       <Anchor
-        href={credit.href}
+        href="https://www.talyslan.com.br"
+        external
         variant="link"
         tone="dark"
         size="xs"
-        external
-        ariaLabel={credit.ariaLabel}
+        ariaLabel="Talyslan Canabarro (abre em nova aba)"
       >
-        <Text as="span" size="xs" tone="inverted">
-          {credit.name}
-        </Text>
+        Talyslan Canabarro
       </Anchor>
     </Stack>
   );

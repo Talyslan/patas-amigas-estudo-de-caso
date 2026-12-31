@@ -14,7 +14,14 @@ import { Text } from "@/components/ui/primitives/Text";
 import { DogFacts } from "@/features/dogs/components/DogFacts/DogFacts";
 import { RelatedDogs } from "@/features/dogs/components/RelatedDogs/RelatedDogs";
 import { adoptionWhatsAppHref } from "@/lib/whatsapp/whatsapp";
-import type { DogDetailCopy } from "@/services/DogService";
+import type { NavLink } from "@/types/navigation";
+
+type DogDetailCopy = {
+  backLink: NavLink;
+  adoptCtaLabel: string;
+  secondaryCta: NavLink;
+  relatedTitle: string;
+};
 import type { Dog } from "@/types/dog";
 
 type DogDetailPageProps = {

@@ -1,18 +1,21 @@
 import { DogListingBanner } from "@/features/dogs/components/DogListingBanner";
 import { DogListingContent } from "@/features/dogs/components/DogListingContent";
+import type { DogListingBanner as DogListingBannerData, DogListingCopy } from "@/features/dogs/data/dog-copy";
 import type { DogListParams } from "@/features/dogs/lib/dog-params/dog-params";
-import type { DogListingPageData } from "@/services/DogService";
+import type { Dog } from "@/types/dog";
 
 type DogListingPageProps = {
   params: DogListParams;
-  data: DogListingPageData;
+  dogs: Dog[];
+  copy: DogListingCopy;
+  banner: DogListingBannerData;
 };
 
-export function DogListingPage({ params, data }: DogListingPageProps) {
+export function DogListingPage({ params, dogs, copy, banner }: DogListingPageProps) {
   return (
     <>
-      <DogListingBanner banner={data.banner} />
-      <DogListingContent params={params} dogs={data.dogs} copy={data.copy} />
+      <DogListingBanner banner={banner} />
+      <DogListingContent params={params} dogs={dogs} copy={copy} />
     </>
   );
 }

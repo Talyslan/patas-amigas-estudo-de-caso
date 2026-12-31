@@ -6,25 +6,23 @@ import { Hero } from "@/features/home/components/Hero";
 import { HomeCta } from "@/features/home/components/HomeCta";
 import { StatementBand } from "@/features/home/components/StatementBand";
 import { StatsBand } from "@/features/home/components/StatsBand";
-import { adoptionService, dogService, homeService, ngoService } from "@/services";
+import { adoptionIntro, adoptionSteps } from "@/features/adoption/data/adoption/adoption";
+import { homeCta, homeGallery, homeHero, homeStatement, homeTeasers } from "@/features/home/data/home/home";
+import { ngoContent, ngoImages, ngoStats } from "@/features/ong/data/ngo/ngo";
+import { dogService } from "@/services";
 
 export async function HomePage() {
-  const [home, dogs, ngo, adoption] = await Promise.all([
-    homeService.getPageData(),
-    dogService.list(),
-    ngoService.getPageData(),
-    adoptionService.getPageData(),
-  ]);
+  const dogs = await dogService.list();
 
   return (
     <Stack gap="none">
-      <Hero hero={home.hero} />
-      <StatsBand stats={ngo.stats} />
-      <FeaturedDogs dogs={dogs} gallery={home.gallery} />
-      <AboutTeaser content={ngo.content} images={ngo.images} cta={home.teasers.ngo} />
-      <AdoptionTeaser intro={adoption.intro} steps={adoption.steps} cta={home.teasers.adoption} />
-      <StatementBand statement={home.statement} />
-      <HomeCta cta={home.cta} />
+      <Hero hero={homeHero} />
+      <StatsBand stats={ngoStats} />
+      <FeaturedDogs dogs={dogs} gallery={homeGallery} />
+      <AboutTeaser content={ngoContent} images={ngoImages} cta={homeTeasers.ngo} />
+      <AdoptionTeaser intro={adoptionIntro} steps={adoptionSteps} cta={homeTeasers.adoption} />
+      <StatementBand statement={homeStatement} />
+      <HomeCta cta={homeCta} />
     </Stack>
   );
 }

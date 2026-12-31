@@ -11,14 +11,21 @@ import { Text } from "@/components/ui/primitives/Text";
 import { NgoCommitments } from "@/features/ong/components/NgoCommitments";
 import { NgoHero } from "@/features/ong/components/NgoHero";
 import { StatsGrid } from "@/features/ong/components/StatsGrid";
-import { ngoService } from "@/services";
+import {
+  ngoCommitments,
+  ngoCommunityCta,
+  ngoContent,
+  ngoHero,
+  ngoImages,
+  ngoStats,
+  ngoStatsHeading,
+  ngoStoryHeading,
+} from "@/features/ong/data/ngo/ngo";
 
-export async function NgoPage() {
-  const data = await ngoService.getPageData();
-
+export function NgoPage() {
   return (
     <Stack gap="none">
-      <NgoHero hero={data.hero} content={data.content} />
+      <NgoHero hero={ngoHero} content={ngoContent} />
       <Section tone="plain" spacing="large" bottomCurve={{ tone: "ink", shape: "wave" }}>
         <Container>
           <Stack gap="xl">
@@ -28,7 +35,7 @@ export async function NgoPage() {
               align="center"
               media={
                 <MediaFrame
-                  image={data.images.story}
+                  image={ngoImages.story}
                   ratio="portrait"
                   hoverZoom
                   sizes="(min-width: 768px) 45vw, 100vw"
@@ -37,8 +44,8 @@ export async function NgoPage() {
             >
               <MotionReveal direction="right">
                 <Stack gap="lg">
-                  <Heading level={2}>{data.storyHeading}</Heading>
-                  {data.content.paragraphs.map((paragraph) => (
+                  <Heading level={2}>{ngoStoryHeading}</Heading>
+                  {ngoContent.paragraphs.map((paragraph) => (
                     <Text key={paragraph} size="lg" tone="muted">
                       {paragraph}
                     </Text>
@@ -48,14 +55,14 @@ export async function NgoPage() {
             </SplitLayout>
             <MotionReveal>
               <SectionHeading
-                eyebrow={data.statsHeading.eyebrow}
-                title={data.statsHeading.title}
-                description={data.statsHeading.description}
+                eyebrow={ngoStatsHeading.eyebrow}
+                title={ngoStatsHeading.title}
+                description={ngoStatsHeading.description}
                 align="center"
               />
             </MotionReveal>
-            <StatsGrid stats={data.stats} />
-            <NgoCommitments commitments={data.commitments} />
+            <StatsGrid stats={ngoStats} />
+            <NgoCommitments commitments={ngoCommitments} />
           </Stack>
         </Container>
       </Section>
@@ -67,7 +74,7 @@ export async function NgoPage() {
             align="center"
             media={
               <MediaFrame
-                image={data.images.community}
+                image={ngoImages.community}
                 ratio="landscape"
                 hoverZoom
                 sizes="(min-width: 768px) 45vw, 100vw"
@@ -77,19 +84,19 @@ export async function NgoPage() {
             <MotionReveal direction="left">
               <Stack gap="lg">
                 <Heading level={2} tone="inverted">
-                  {data.communityCta.title}
+                  {ngoCommunityCta.title}
                 </Heading>
                 <Stack direction="responsive" gap="md" align="center" wrap>
-                  <Link href={data.communityCta.primaryCta.href} variant="primary" size="lg">
-                    {data.communityCta.primaryCta.label}
+                  <Link href={ngoCommunityCta.primaryCta.href} variant="primary" size="lg">
+                    {ngoCommunityCta.primaryCta.label}
                   </Link>
                   <Link
-                    href={data.communityCta.secondaryCta.href}
+                    href={ngoCommunityCta.secondaryCta.href}
                     variant="outline"
                     tone="dark"
                     size="lg"
                   >
-                    {data.communityCta.secondaryCta.label}
+                    {ngoCommunityCta.secondaryCta.label}
                   </Link>
                 </Stack>
               </Stack>

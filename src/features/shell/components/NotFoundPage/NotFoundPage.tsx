@@ -7,14 +7,15 @@ import { Section } from "@/components/ui/primitives/Section/Section";
 import { SplitLayout } from "@/components/ui/primitives/SplitLayout/SplitLayout";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import type { SiteNotFoundData } from "@/services/SiteService";
 
-type NotFoundPageProps = {
-  copy: SiteNotFoundData["copy"];
-  image: SiteNotFoundData["image"];
+const notFoundImage = {
+  src: "/images/editorial/cta-home.webp",
+  alt: "Cachorro marrom feliz aproveitando um dia ensolarado ao ar livre.",
+  width: 1800,
+  height: 1000,
 };
 
-export function NotFoundPage({ copy, image }: NotFoundPageProps) {
+export function NotFoundPage() {
   return (
     <Section tone="plain" spacing="xl">
       <Container>
@@ -24,7 +25,7 @@ export function NotFoundPage({ copy, image }: NotFoundPageProps) {
           align="center"
           media={
             <MediaFrame
-              image={image}
+              image={notFoundImage}
               ratio="landscape"
               hoverZoom
               sizes="(min-width: 768px) 45vw, 100vw"
@@ -41,18 +42,18 @@ export function NotFoundPage({ copy, image }: NotFoundPageProps) {
                 transform="uppercase"
                 tracking="eyebrow"
               >
-                {copy.eyebrow}
+                Página não encontrada
               </Text>
-              <Heading level={1}>{copy.title}</Heading>
+              <Heading level={1}>Esta página saiu para passear</Heading>
               <Text size="xl" tone="muted">
-                {copy.description}
+                Não encontramos o que você procurava, mas ainda há muitos cães esperando por um lar.
               </Text>
               <Stack direction="responsive" gap="md" align="center" wrap>
-                <Link href={copy.primaryCta.href} variant="primary" size="lg">
-                  {copy.primaryCta.label}
+                <Link href="/" variant="primary" size="lg">
+                  Voltar ao início
                 </Link>
-                <Link href={copy.secondaryCta.href} variant="outline" size="lg">
-                  {copy.secondaryCta.label}
+                <Link href="/caes" variant="outline" size="lg">
+                  Ver cães para adoção
                 </Link>
               </Stack>
             </Stack>

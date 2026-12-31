@@ -1,17 +1,14 @@
 import { NotFoundDocumentTitle } from "@/features/shell/components/NotFoundDocumentTitle";
 import { NotFoundPage } from "@/features/shell/components/NotFoundPage/NotFoundPage";
-import { siteService } from "@/services";
 
-export default async function NotFound() {
-  const notFound = await siteService.getNotFound();
-
+export default function NotFound() {
   return (
     <>
       <NotFoundDocumentTitle
-        siteTitle={notFound.siteTitle}
-        dogNotFoundTitle={notFound.dogNotFoundTitle}
+        siteTitle="Patas Amigas — ONG de adoção de cães"
+        dogNotFoundTitle="Cão não encontrado — Patas Amigas"
       />
-      <NotFoundPage copy={notFound.copy} image={notFound.image} />
+      <NotFoundPage />
     </>
   );
 }
