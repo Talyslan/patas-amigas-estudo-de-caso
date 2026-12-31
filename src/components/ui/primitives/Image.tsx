@@ -1,6 +1,7 @@
 import NextImage from "next/image";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/components/ui/primitives/cn";
+import { withBasePath } from "@/lib/asset-path";
 
 const imageVariants = cva("h-full w-full", {
   variants: {
@@ -52,7 +53,7 @@ export function Image({
 }: ImageProps) {
   return (
     <NextImage
-      src={src}
+      src={withBasePath(src)}
       alt={alt}
       {...(fill ? { fill: true } : { width, height })}
       sizes={sizes}
