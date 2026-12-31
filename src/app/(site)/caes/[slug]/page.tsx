@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DogDetailPage } from "@/features/dogs/components/DogDetailPage";
 import { dogSlugs, dogs, getDogBySlug } from "@/features/dogs/data/dogs";
-import { siteName } from "@/features/shell/data/site";
+import { dogNotFoundTitle, siteName } from "@/features/shell/data/site";
 
 type DogPageProps = {
   params: Promise<{ slug: string }>;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: DogPageProps): Promise<Metada
   const dog = getDogBySlug(slug);
 
   if (!dog) {
-    return { title: `Cão não encontrado — ${siteName}` };
+    return { title: dogNotFoundTitle };
   }
 
   return {

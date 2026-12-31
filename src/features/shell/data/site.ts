@@ -7,6 +7,8 @@ export const siteBrand: NavLink = { href: "/", label: siteName };
 
 export const siteTitle = "Patas Amigas — ONG de adoção de cães";
 
+export const dogNotFoundTitle = `Cão não encontrado — ${siteName}`;
+
 export const siteDescription =
   "Conheça os cães resgatados pela ONG Patas Amigas e encontre o companheiro perfeito para adotar com responsabilidade.";
 

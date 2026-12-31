@@ -10,7 +10,7 @@
     "dev": "next dev",
     "prebuild": "pnpm lint",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-static.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

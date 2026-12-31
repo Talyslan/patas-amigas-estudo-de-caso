@@ -22,7 +22,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "NODE_ENV=production pnpm build && NODE_ENV=production pnpm start --hostname 0.0.0.0",
+    command: "NODE_ENV=production pnpm build && node scripts/serve-static.mjs",
     url: "http://localhost:3000",
     reuseExistingServer: process.env.PW_REUSE_SERVER === "true",
     timeout: 300_000,
