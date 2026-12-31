@@ -7,9 +7,14 @@ import { Section } from "@/components/ui/primitives/Section";
 import { SplitLayout } from "@/components/ui/primitives/SplitLayout";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { notFoundCopy, notFoundImage } from "@/features/shell/data/site";
+import type { SiteNotFoundData } from "@/services/SiteService";
 
-export function NotFoundPage() {
+type NotFoundPageProps = {
+  copy: SiteNotFoundData["copy"];
+  image: SiteNotFoundData["image"];
+};
+
+export function NotFoundPage({ copy, image }: NotFoundPageProps) {
   return (
     <Section tone="plain" spacing="xl">
       <Container>
@@ -19,7 +24,7 @@ export function NotFoundPage() {
           align="center"
           media={
             <MediaFrame
-              image={notFoundImage}
+              image={image}
               ratio="landscape"
               hoverZoom
               sizes="(min-width: 768px) 45vw, 100vw"
@@ -36,18 +41,18 @@ export function NotFoundPage() {
                 transform="uppercase"
                 tracking="eyebrow"
               >
-                {notFoundCopy.eyebrow}
+                {copy.eyebrow}
               </Text>
-              <Heading level={1}>{notFoundCopy.title}</Heading>
+              <Heading level={1}>{copy.title}</Heading>
               <Text size="xl" tone="muted">
-                {notFoundCopy.description}
+                {copy.description}
               </Text>
               <Stack direction="responsive" gap="md" align="center" wrap>
-                <Link href={notFoundCopy.primaryCta.href} variant="primary" size="lg">
-                  {notFoundCopy.primaryCta.label}
+                <Link href={copy.primaryCta.href} variant="primary" size="lg">
+                  {copy.primaryCta.label}
                 </Link>
-                <Link href={notFoundCopy.secondaryCta.href} variant="outline" size="lg">
-                  {notFoundCopy.secondaryCta.label}
+                <Link href={copy.secondaryCta.href} variant="outline" size="lg">
+                  {copy.secondaryCta.label}
                 </Link>
               </Stack>
             </Stack>

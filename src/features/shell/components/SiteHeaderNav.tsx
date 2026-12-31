@@ -7,9 +7,8 @@ import { MobileNav } from "@/components/ui/components/MobileNav";
 import { SiteHeader } from "@/components/ui/components/SiteHeader";
 import { Button } from "@/components/ui/primitives/Button";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { headerCta, primaryNav } from "@/features/shell/data/navigation";
-import { siteBrand } from "@/features/shell/data/site";
 import { useScrolledPastTop } from "@/features/shell/hooks/useScrolledPastTop";
+import type { NavLink } from "@/types/navigation";
 
 const mobileMenuId = "mobile-navigation";
 
@@ -27,7 +26,13 @@ type MenuState = {
   pathname: string;
 };
 
-export function SiteHeaderNav() {
+type SiteHeaderNavProps = {
+  brand: NavLink;
+  primaryNav: NavLink[];
+  headerCta: NavLink;
+};
+
+export function SiteHeaderNav({ brand, primaryNav, headerCta }: SiteHeaderNavProps) {
   const pathname = usePathname();
   const scrolled = useScrolledPastTop();
   const tone = headerTone(pathname, scrolled);
@@ -55,7 +60,7 @@ export function SiteHeaderNav() {
     <SiteHeader
       surface={scrolled ? "solid" : "transparent"}
       tone={tone}
-      brand={siteBrand}
+      brand={brand}
       brandIcon={<PawPrint size={24} weight="fill" aria-hidden="true" />}
       links={primaryNav}
       activeHref={pathname}

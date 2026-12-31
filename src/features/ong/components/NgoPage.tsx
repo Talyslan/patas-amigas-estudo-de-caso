@@ -11,18 +11,14 @@ import { Text } from "@/components/ui/primitives/Text";
 import { NgoCommitments } from "@/features/ong/components/NgoCommitments";
 import { NgoHero } from "@/features/ong/components/NgoHero";
 import { StatsGrid } from "@/features/ong/components/StatsGrid";
-import {
-  ngoCommunityCta,
-  ngoContent,
-  ngoImages,
-  ngoStatsHeading,
-  ngoStoryHeading,
-} from "@/features/ong/data/ngo";
+import { ngoService } from "@/services";
 
-export function NgoPage() {
+export async function NgoPage() {
+  const data = await ngoService.getPageData();
+
   return (
     <Stack gap="none">
-      <NgoHero />
+      <NgoHero hero={data.hero} content={data.content} />
       <Section tone="plain" spacing="large" bottomCurve={{ tone: "ink", shape: "wave" }}>
         <Container>
           <Stack gap="xl">
@@ -32,7 +28,7 @@ export function NgoPage() {
               align="center"
               media={
                 <MediaFrame
-                  image={ngoImages.story}
+                  image={data.images.story}
                   ratio="portrait"
                   hoverZoom
                   sizes="(min-width: 768px) 45vw, 100vw"
@@ -41,8 +37,8 @@ export function NgoPage() {
             >
               <MotionReveal direction="right">
                 <Stack gap="lg">
-                  <Heading level={2}>{ngoStoryHeading}</Heading>
-                  {ngoContent.paragraphs.map((paragraph) => (
+                  <Heading level={2}>{data.storyHeading}</Heading>
+                  {data.content.paragraphs.map((paragraph) => (
                     <Text key={paragraph} size="lg" tone="muted">
                       {paragraph}
                     </Text>
@@ -52,14 +48,14 @@ export function NgoPage() {
             </SplitLayout>
             <MotionReveal>
               <SectionHeading
-                eyebrow={ngoStatsHeading.eyebrow}
-                title={ngoStatsHeading.title}
-                description={ngoStatsHeading.description}
+                eyebrow={data.statsHeading.eyebrow}
+                title={data.statsHeading.title}
+                description={data.statsHeading.description}
                 align="center"
               />
             </MotionReveal>
-            <StatsGrid />
-            <NgoCommitments />
+            <StatsGrid stats={data.stats} />
+            <NgoCommitments commitments={data.commitments} />
           </Stack>
         </Container>
       </Section>
@@ -71,7 +67,7 @@ export function NgoPage() {
             align="center"
             media={
               <MediaFrame
-                image={ngoImages.community}
+                image={data.images.community}
                 ratio="landscape"
                 hoverZoom
                 sizes="(min-width: 768px) 45vw, 100vw"
@@ -81,19 +77,19 @@ export function NgoPage() {
             <MotionReveal direction="left">
               <Stack gap="lg">
                 <Heading level={2} tone="inverted">
-                  {ngoCommunityCta.title}
+                  {data.communityCta.title}
                 </Heading>
                 <Stack direction="responsive" gap="md" align="center" wrap>
-                  <Link href={ngoCommunityCta.primaryCta.href} variant="primary" size="lg">
-                    {ngoCommunityCta.primaryCta.label}
+                  <Link href={data.communityCta.primaryCta.href} variant="primary" size="lg">
+                    {data.communityCta.primaryCta.label}
                   </Link>
                   <Link
-                    href={ngoCommunityCta.secondaryCta.href}
+                    href={data.communityCta.secondaryCta.href}
                     variant="outline"
                     tone="dark"
                     size="lg"
                   >
-                    {ngoCommunityCta.secondaryCta.label}
+                    {data.communityCta.secondaryCta.label}
                   </Link>
                 </Stack>
               </Stack>

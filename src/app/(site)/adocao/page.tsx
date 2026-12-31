@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { AdoptionPage } from "@/features/adoption/components/AdoptionPage";
-import { adoptionIntro } from "@/features/adoption/data/adoption";
-import { siteName } from "@/features/shell/data/site";
+import { adoptionService, siteService } from "@/services";
 
-export const metadata: Metadata = {
-  title: `Como adotar — ${siteName}`,
-  description: adoptionIntro.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [adoption, site] = await Promise.all([
+    adoptionService.getPageData(),
+    siteService.getSite(),
+  ]);
+
+  return {
+    title: `Como adotar — ${site.name}`,
+    description: adoption.intro.description,
+  };
+}
 
 export default function AdocaoPage() {
   return <AdoptionPage />;

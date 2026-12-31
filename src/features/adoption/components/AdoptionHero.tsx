@@ -4,12 +4,18 @@ import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { adoptionHero, adoptionIntro } from "@/features/adoption/data/adoption";
+import type { AdoptionIntro } from "@/features/adoption/data/adoption";
+import type { LocalImage } from "@/types/media";
 
-export function AdoptionHero() {
+type AdoptionHeroProps = {
+  hero: LocalImage;
+  intro: AdoptionIntro;
+};
+
+export function AdoptionHero({ hero, intro }: AdoptionHeroProps) {
   return (
     <MediaFrame
-      image={adoptionHero}
+      image={hero}
       layout="backdrop"
       minHeight="hero"
       rounded="none"
@@ -32,13 +38,13 @@ export function AdoptionHero() {
               transform="uppercase"
               tracking="eyebrow"
             >
-              {adoptionIntro.eyebrow}
+              {intro.eyebrow}
             </Text>
             <Heading level={1} tone="inverted">
-              {adoptionIntro.title}
+              {intro.title}
             </Heading>
             <Text size="xl" tone="inverted">
-              {adoptionIntro.description}
+              {intro.description}
             </Text>
           </Stack>
         </MotionReveal>

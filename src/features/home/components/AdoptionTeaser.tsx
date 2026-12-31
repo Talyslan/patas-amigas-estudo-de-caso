@@ -5,27 +5,33 @@ import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Section } from "@/components/ui/primitives/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { AdoptionStepsGrid } from "@/features/adoption/components/AdoptionStepsGrid";
-import { adoptionIntro } from "@/features/adoption/data/adoption";
-import { homeTeasers } from "@/features/home/data/home";
+import type { AdoptionIntro, AdoptionStep } from "@/features/adoption/data/adoption";
+import type { NavLink } from "@/types/navigation";
 
-export function AdoptionTeaser() {
+type AdoptionTeaserProps = {
+  intro: AdoptionIntro;
+  steps: AdoptionStep[];
+  cta: NavLink;
+};
+
+export function AdoptionTeaser({ intro, steps, cta }: AdoptionTeaserProps) {
   return (
     <Section id="adocao" tone="plain" bottomCurve={{ tone: "sand", shape: "wave" }}>
       <Container>
         <Stack gap="lg">
           <MotionReveal direction="scale">
             <SectionHeading
-              eyebrow={adoptionIntro.eyebrow}
-              title={adoptionIntro.title}
-              description={adoptionIntro.description}
+              eyebrow={intro.eyebrow}
+              title={intro.title}
+              description={intro.description}
               align="center"
             />
           </MotionReveal>
-          <AdoptionStepsGrid limit={3} />
+          <AdoptionStepsGrid steps={steps} limit={3} />
           <MotionReveal>
             <Stack align="center">
-              <Link href={homeTeasers.adoption.href} variant="primary" size="lg">
-                {homeTeasers.adoption.label}
+              <Link href={cta.href} variant="primary" size="lg">
+                {cta.label}
               </Link>
             </Stack>
           </MotionReveal>

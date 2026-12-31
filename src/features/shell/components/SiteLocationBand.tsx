@@ -5,20 +5,24 @@ import { Container } from "@/components/ui/primitives/Container";
 import { Heading } from "@/components/ui/primitives/Heading";
 import { Section } from "@/components/ui/primitives/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { siteContact } from "@/config/contact";
+import type { SiteContact } from "@/services/SiteService";
 
-export function SiteLocationBand() {
+type SiteLocationBandProps = {
+  contact: SiteContact;
+};
+
+export function SiteLocationBand({ contact }: SiteLocationBandProps) {
   return (
     <Section tone="muted" spacing="compact">
       <Container>
         <Stack gap="md">
           <Heading level={2}>Onde estamos</Heading>
           <MapCard
-            address={siteContact.address}
-            hours={siteContact.hours}
+            address={contact.address}
+            hours={contact.hours}
             action={
               <Anchor
-                href={siteContact.mapsUrl}
+                href={contact.mapsUrl}
                 variant="outline"
                 size="md"
                 external

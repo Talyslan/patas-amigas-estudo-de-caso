@@ -4,12 +4,16 @@ import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { dogListingBanner } from "@/features/dogs/data/dogs";
+import type { DogListingBanner as DogListingBannerData } from "@/features/dogs/data/dog-copy";
 
-export function DogListingBanner() {
+type DogListingBannerProps = {
+  banner: DogListingBannerData;
+};
+
+export function DogListingBanner({ banner }: DogListingBannerProps) {
   return (
     <MediaFrame
-      image={dogListingBanner.image}
+      image={banner.image}
       layout="backdrop"
       minHeight="banner"
       rounded="none"
@@ -31,13 +35,13 @@ export function DogListingBanner() {
               transform="uppercase"
               tracking="eyebrow"
             >
-              {dogListingBanner.eyebrow}
+              {banner.eyebrow}
             </Text>
             <Heading level={1} tone="inverted">
-              {dogListingBanner.title}
+              {banner.title}
             </Heading>
             <Text size="lg" tone="inverted">
-              {dogListingBanner.description}
+              {banner.description}
             </Text>
           </Stack>
         </MotionReveal>

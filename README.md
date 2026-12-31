@@ -43,6 +43,14 @@ Regras adicionais do projeto:
 - Zero comentários no código: clareza via nomenclatura, tipos e extração de componentes.
 - Proibição de `useEffect`/`useLayoutEffect` em `src/` — efeitos são resolvidos com callbacks refs, `useSyncExternalStore` e derivação de estado.
 - Limites de complexidade e tamanho de arquivo como diretrizes de review.
+- Dados falsos ficam nos módulos `data/` e são expostos por classes de serviço em `src/services/` com métodos assíncronos (`Promise<T>`) que simulam chamadas de API; componentes client recebem os dados via props dos Server Components.
+
+### Serviços (mock de API)
+
+- `SiteService`: metadados, marca, navegação, rodapé, contato, chrome compartilhado e dados de 404.
+- `DogService`: catálogo, slugs, busca por slug, relacionados, copy/banner da listagem e dados das páginas de listagem/detalhe.
+- `NgoService`, `AdoptionService` e `HomeService`: blocos de conteúdo e payloads agregados de cada página.
+- `mockApiResponse` devolve uma cópia dos dados após um delay opcional configurável por `NEXT_PUBLIC_MOCK_API_DELAY_MS` (padrão `0`).
 
 ### Estrutura de pastas
 
@@ -61,6 +69,7 @@ src/
 │  ├─ adoption/            página de adoção
 │  └─ shell/               header, navegação, rodapé e localização
 ├─ lib/                    helpers puros (WhatsApp, contagem, fatos de cão)
+├─ services/               classes de serviço com chamadas mock de API
 ├─ test-utils/             mocks e helpers compartilhados de teste
 └─ types/                  tipos de domínio compartilhados
 tests/e2e/                 suíte Playwright

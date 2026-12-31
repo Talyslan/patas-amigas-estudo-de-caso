@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DogDetailPage } from "@/features/dogs/components/DogDetailPage";
-import { dogs, getDogBySlug } from "@/features/dogs/data/dogs";
+import { dogDetailCopy, dogs, getDogBySlug } from "@/features/dogs/data/dogs";
 import { adoptionWhatsAppHref } from "@/lib/whatsapp";
 import { resetSwiperInstances } from "@/test-utils/swiper-mock";
 
@@ -21,7 +21,7 @@ const renderDetail = (slug: string) => {
     throw new Error(`Unknown dog slug: ${slug}`);
   }
   const related = dogs.filter((candidate) => candidate.slug !== dog.slug);
-  render(<DogDetailPage dog={dog} related={related} />);
+  render(<DogDetailPage dog={dog} related={related} copy={dogDetailCopy} />);
   return { dog, related };
 };
 

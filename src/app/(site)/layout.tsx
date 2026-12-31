@@ -4,18 +4,25 @@ import { Stack } from "@/components/ui/primitives/Stack";
 import { SiteFooter } from "@/features/shell/components/SiteFooter";
 import { SiteHeaderNav } from "@/features/shell/components/SiteHeaderNav";
 import { SiteLocationBand } from "@/features/shell/components/SiteLocationBand";
+import { siteService } from "@/services";
 
 type SiteLayoutProps = {
   children: ReactNode;
 };
 
-export default function SiteLayout({ children }: SiteLayoutProps) {
+export default async function SiteLayout({ children }: SiteLayoutProps) {
+  const chrome = await siteService.getChrome();
+
   return (
     <Stack gap="none">
-      <SiteHeaderNav />
+      <SiteHeaderNav
+        brand={chrome.site.brand}
+        primaryNav={chrome.navigation.primaryNav}
+        headerCta={chrome.navigation.headerCta}
+      />
       <Main>{children}</Main>
-      <SiteLocationBand />
-      <SiteFooter />
+      <SiteLocationBand contact={chrome.contact} />
+      <SiteFooter chrome={chrome} />
     </Stack>
   );
 }

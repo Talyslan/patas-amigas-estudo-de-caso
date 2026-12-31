@@ -6,8 +6,8 @@ import { NgoPage } from "@/features/ong/components/NgoPage";
 vi.mock("motion/react", async () => await import("@/test-utils/motion-mock"));
 
 describe("NgoPage component", () => {
-  it("renders a single h1 and the story section with images", () => {
-    render(<NgoPage />);
+  it("renders a single h1 and the story section with images", async () => {
+    render(await NgoPage());
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
@@ -32,8 +32,8 @@ describe("NgoPage component", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the four impact stats with final CountUp values inside full-height cards", () => {
-    render(<NgoPage />);
+  it("renders the four impact stats with final CountUp values inside full-height cards", async () => {
+    render(await NgoPage());
 
     ["+45", "+320", "12", "80+"].forEach((value) => {
       const stat = screen.getByText(value);
@@ -50,8 +50,8 @@ describe("NgoPage component", () => {
     });
   });
 
-  it("renders the commitments with title and description", () => {
-    render(<NgoPage />);
+  it("renders the commitments with title and description", async () => {
+    render(await NgoPage());
 
     expect(
       screen.getByRole("heading", { level: 3, name: "Adoção responsável" }),
@@ -63,8 +63,8 @@ describe("NgoPage component", () => {
     expect(screen.getByText("Castração, vacinação e acompanhamento")).toBeInTheDocument();
   });
 
-  it("links the community CTAs to adoption and dogs routes", () => {
-    render(<NgoPage />);
+  it("links the community CTAs to adoption and dogs routes", async () => {
+    render(await NgoPage());
 
     expect(screen.getByRole("link", { name: "Como adotar" })).toHaveAttribute("href", "/adocao");
     expect(screen.getByRole("link", { name: "Ver cães" })).toHaveAttribute("href", "/caes");

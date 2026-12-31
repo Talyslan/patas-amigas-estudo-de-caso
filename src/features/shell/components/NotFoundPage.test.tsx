@@ -2,12 +2,13 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NotFoundPage } from "@/features/shell/components/NotFoundPage";
+import { notFoundCopy, notFoundImage } from "@/features/shell/data/site";
 
 vi.mock("motion/react", async () => await import("@/test-utils/motion-mock"));
 
 describe("NotFoundPage component", () => {
   it("renders the 404 copy, image and recovery links", () => {
-    render(<NotFoundPage />);
+    render(<NotFoundPage copy={notFoundCopy} image={notFoundImage} />);
 
     expect(screen.getByText("Página não encontrada")).toBeInTheDocument();
     expect(

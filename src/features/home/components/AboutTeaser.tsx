@@ -7,10 +7,17 @@ import { Section } from "@/components/ui/primitives/Section";
 import { SplitLayout } from "@/components/ui/primitives/SplitLayout";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { homeTeasers } from "@/features/home/data/home";
-import { ngoContent, ngoImages } from "@/features/ong/data/ngo";
+import type { NgoContent } from "@/features/ong/data/ngo";
+import type { NgoImages } from "@/services/NgoService";
+import type { NavLink } from "@/types/navigation";
 
-export function AboutTeaser() {
+type AboutTeaserProps = {
+  content: NgoContent;
+  images: NgoImages;
+  cta: NavLink;
+};
+
+export function AboutTeaser({ content, images, cta }: AboutTeaserProps) {
   return (
     <Section id="ong" tone="dark" bottomCurve={{ tone: "cream", shape: "arch" }}>
       <Container>
@@ -21,13 +28,13 @@ export function AboutTeaser() {
           media={
             <Stack gap="md">
               <MediaFrame
-                image={ngoImages.story}
+                image={images.story}
                 ratio="portrait"
                 hoverZoom
                 sizes="(min-width: 768px) 45vw, 100vw"
               />
               <MediaFrame
-                image={ngoImages.community}
+                image={images.community}
                 ratio="landscape"
                 hoverZoom
                 sizes="(min-width: 768px) 45vw, 100vw"
@@ -38,18 +45,18 @@ export function AboutTeaser() {
           <MotionReveal direction="right">
             <Stack gap="lg">
               <SectionHeading
-                eyebrow={ngoContent.eyebrow}
-                title={ngoContent.title}
-                description={ngoContent.description}
+                eyebrow={content.eyebrow}
+                title={content.title}
+                description={content.description}
                 tone="inverted"
               />
-              {ngoContent.paragraphs.map((paragraph) => (
+              {content.paragraphs.map((paragraph) => (
                 <Text key={paragraph} size="lg" tone="invertedMuted">
                   {paragraph}
                 </Text>
               ))}
-              <Link href={homeTeasers.ngo.href} variant="outline" tone="dark" size="lg">
-                {homeTeasers.ngo.label}
+              <Link href={cta.href} variant="outline" tone="dark" size="lg">
+                {cta.label}
               </Link>
             </Stack>
           </MotionReveal>

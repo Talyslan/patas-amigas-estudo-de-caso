@@ -1,24 +1,28 @@
 import { Anchor } from "@/components/ui/primitives/Anchor";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { footerCredit } from "@/features/shell/data/footer";
+import type { FooterCredit as FooterCreditData } from "@/features/shell/data/footer";
 
-export function FooterCredit() {
+type FooterCreditProps = {
+  credit: FooterCreditData;
+};
+
+export function FooterCredit({ credit }: FooterCreditProps) {
   return (
     <Stack direction="row" gap="sm" align="center" wrap>
       <Text as="span" size="xs" tone="invertedMuted">
-        {footerCredit.prefix}
+        {credit.prefix}
       </Text>
       <Anchor
-        href={footerCredit.href}
+        href={credit.href}
         variant="link"
         tone="dark"
         size="xs"
         external
-        ariaLabel={footerCredit.ariaLabel}
+        ariaLabel={credit.ariaLabel}
       >
         <Text as="span" size="xs" tone="inverted">
-          {footerCredit.name}
+          {credit.name}
         </Text>
       </Anchor>
     </Stack>

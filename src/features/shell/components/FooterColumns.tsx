@@ -14,13 +14,7 @@ import { Grid } from "@/components/ui/primitives/Grid";
 import { Paper } from "@/components/ui/primitives/Paper";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { siteContact } from "@/config/contact";
-import {
-  footerCommitment,
-  footerSectionHeadings,
-  footerSocials,
-} from "@/features/shell/data/footer";
-import { footerNavGroup } from "@/features/shell/data/navigation";
+import type { SiteChrome } from "@/services/SiteService";
 import type { SocialLabel } from "@/types/navigation";
 
 const socialIcons: Record<SocialLabel, ReactNode> = {
@@ -29,52 +23,57 @@ const socialIcons: Record<SocialLabel, ReactNode> = {
   YouTube: <YoutubeLogo size={20} weight="duotone" aria-hidden="true" />,
 };
 
-const socialLinks = footerSocials.map((social) => ({
-  label: social.label,
-  href: social.href,
-  handle: social.handle,
-  icon: socialIcons[social.label],
-}));
+type FooterColumnsProps = {
+  chrome: SiteChrome;
+};
 
-export function FooterColumns() {
+export function FooterColumns({ chrome }: FooterColumnsProps) {
+  const { navigation, footer, contact } = chrome;
+  const socialLinks = footer.socials.map((social) => ({
+    label: social.label,
+    href: social.href,
+    handle: social.handle,
+    icon: socialIcons[social.label],
+  }));
+
   return (
     <Grid cols="three" gap="md">
-      <FooterColumn title={footerNavGroup.title} tone="dark">
+      <FooterColumn title={navigation.footerNavGroup.title} tone="dark">
         <NavList
-          links={footerNavGroup.links}
+          links={navigation.footerNavGroup.links}
           ariaLabel="Navegação do rodapé — Explorar"
           orientation="column"
           variant="subtle"
           tone="dark"
         />
       </FooterColumn>
-      <FooterColumn title={footerSectionHeadings.contact} tone="dark">
+      <FooterColumn title={footer.sectionHeadings.contact} tone="dark">
         <Stack gap="xs">
-          <Anchor href={`mailto:${siteContact.email}`} variant="link" tone="dark" wrap="breakAll">
-            {siteContact.email}
+          <Anchor href={`mailto:${contact.email}`} variant="link" tone="dark" wrap="breakAll">
+            {contact.email}
           </Anchor>
-          <Anchor href={`tel:${siteContact.phone}`} variant="link" tone="dark" wrap="breakAll">
-            {siteContact.phoneDisplay}
+          <Anchor href={`tel:${contact.phone}`} variant="link" tone="dark" wrap="breakAll">
+            {contact.phoneDisplay}
           </Anchor>
         </Stack>
       </FooterColumn>
-      <FooterColumn title={footerSectionHeadings.socials} tone="dark">
+      <FooterColumn title={footer.sectionHeadings.socials} tone="dark">
         <SocialLinks links={socialLinks} ariaLabel="Redes sociais da Patas Amigas" tone="dark" />
       </FooterColumn>
-      <FooterColumn title={footerSectionHeadings.hours} tone="dark">
+      <FooterColumn title={footer.sectionHeadings.hours} tone="dark">
         <Text size="sm" tone="invertedMuted">
-          {siteContact.hours}
+          {contact.hours}
         </Text>
       </FooterColumn>
-      <FooterColumn title={footerSectionHeadings.commitment} tone="dark">
+      <FooterColumn title={footer.sectionHeadings.commitment} tone="dark">
         <Paper tone="dark" padding="md">
           <Stack gap="sm" align="start">
             <Badge variant="bare" tone="inverted">
               <ShieldCheck size={16} aria-hidden="true" />
-              {footerCommitment.badge}
+              {footer.commitment.badge}
             </Badge>
             <Text size="sm" tone="invertedMuted">
-              {footerCommitment.description}
+              {footer.commitment.description}
             </Text>
           </Stack>
         </Paper>

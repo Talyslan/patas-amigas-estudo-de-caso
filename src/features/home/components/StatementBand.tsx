@@ -3,9 +3,12 @@ import { Container } from "@/components/ui/primitives/Container";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Section } from "@/components/ui/primitives/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { homeStatement } from "@/features/home/data/home";
 
-export function StatementBand() {
+type StatementBandProps = {
+  statement: string;
+};
+
+export function StatementBand({ statement }: StatementBandProps) {
   return (
     <Section
       tone="muted"
@@ -16,7 +19,7 @@ export function StatementBand() {
         <MotionReveal direction="scale">
           <Stack align="center">
             <Heading level={2} size="display" align="center">
-              {homeStatement}
+              {statement}
             </Heading>
           </Stack>
         </MotionReveal>

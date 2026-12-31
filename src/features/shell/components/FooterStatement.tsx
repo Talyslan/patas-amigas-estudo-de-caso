@@ -1,16 +1,20 @@
 import { Heading } from "@/components/ui/primitives/Heading";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { footerStatement } from "@/features/shell/data/footer";
+import type { FooterStatement as FooterStatementData } from "@/features/shell/data/footer";
 
-export function FooterStatement() {
+type FooterStatementProps = {
+  statement: FooterStatementData;
+};
+
+export function FooterStatement({ statement }: FooterStatementProps) {
   return (
     <Stack gap="sm">
       <Heading level={2} tone="inverted">
-        {footerStatement.title}
+        {statement.title}
       </Heading>
       <Text size="lg" tone="invertedMuted">
-        {footerStatement.tagline}
+        {statement.tagline}
       </Text>
     </Stack>
   );

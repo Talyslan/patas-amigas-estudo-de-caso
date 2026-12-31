@@ -2,7 +2,7 @@
 
 import { redirect, useSearchParams } from "next/navigation";
 import { DogListingContent } from "@/features/dogs/components/DogListingContent";
-import { dogs } from "@/features/dogs/data/dogs";
+import type { DogListingCopy } from "@/features/dogs/data/dog-copy";
 import { filterDogs } from "@/features/dogs/lib/filter-dogs";
 import {
   canonicalizeDogListParams,
@@ -10,6 +10,7 @@ import {
   type RawSearchParams,
 } from "@/features/dogs/lib/dog-params";
 import { totalPagesFor } from "@/features/dogs/lib/paginate";
+import type { Dog } from "@/types/dog";
 
 type SearchParamsReader = Pick<URLSearchParams, "keys" | "getAll">;
 
@@ -22,7 +23,12 @@ const toRawSearchParams = (searchParams: SearchParamsReader): RawSearchParams =>
   return raw;
 };
 
-export function DogListingRoute() {
+type DogListingRouteProps = {
+  dogs: Dog[];
+  copy: DogListingCopy;
+};
+
+export function DogListingRoute({ dogs, copy }: DogListingRouteProps) {
   const searchParams = useSearchParams();
   const raw = toRawSearchParams(searchParams);
   const parsed = parseDogListParams(raw);
@@ -34,5 +40,5 @@ export function DogListingRoute() {
     redirect(redirectTo);
   }
 
-  return <DogListingContent params={params} />;
+  return <DogListingContent params={params} dogs={dogs} copy={copy} />;
 }

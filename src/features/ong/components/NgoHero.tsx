@@ -4,12 +4,18 @@ import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { ngoContent, ngoHero } from "@/features/ong/data/ngo";
+import type { NgoContent } from "@/features/ong/data/ngo";
+import type { LocalImage } from "@/types/media";
 
-export function NgoHero() {
+type NgoHeroProps = {
+  hero: LocalImage;
+  content: NgoContent;
+};
+
+export function NgoHero({ hero, content }: NgoHeroProps) {
   return (
     <MediaFrame
-      image={ngoHero}
+      image={hero}
       layout="backdrop"
       minHeight="hero"
       rounded="none"
@@ -32,13 +38,13 @@ export function NgoHero() {
               transform="uppercase"
               tracking="eyebrow"
             >
-              {ngoContent.eyebrow}
+              {content.eyebrow}
             </Text>
             <Heading level={1} tone="inverted">
-              {ngoContent.title}
+              {content.title}
             </Heading>
             <Text size="xl" tone="inverted">
-              {ngoContent.description}
+              {content.description}
             </Text>
           </Stack>
         </MotionReveal>

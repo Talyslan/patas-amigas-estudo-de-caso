@@ -9,28 +9,33 @@ import { Text } from "@/components/ui/primitives/Text";
 import { FooterColumns } from "@/features/shell/components/FooterColumns";
 import { FooterCredit } from "@/features/shell/components/FooterCredit";
 import { FooterStatement } from "@/features/shell/components/FooterStatement";
-import { footerStudyNotice } from "@/features/shell/data/footer";
-import { siteBrand, siteClosing, siteCopyright } from "@/features/shell/data/site";
+import type { SiteChrome } from "@/services/SiteService";
 
-export function SiteFooter() {
+type SiteFooterProps = {
+  chrome: SiteChrome;
+};
+
+export function SiteFooter({ chrome }: SiteFooterProps) {
+  const { site, footer } = chrome;
+
   return (
     <FooterShell tone="dark" contained={false} spacing="none">
       <Section tone="dark" spacing="compact">
         <Container>
           <Stack gap="lg">
-            <FooterStatement />
+            <FooterStatement statement={footer.statement} />
             <Stack gap="lg">
-              <Link href={siteBrand.href} variant="subtle" tone="dark" size="lg">
+              <Link href={site.brand.href} variant="subtle" tone="dark" size="lg">
                 <Stack direction="row" gap="sm" align="center">
                   <Text as="span" size="lg" tone="clayLight" ariaHidden>
                     <PawPrint size={28} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="lg" weight="semibold" tone="inverted">
-                    {siteBrand.label}
+                    {site.brand.label}
                   </Text>
                 </Stack>
               </Link>
-              <FooterColumns />
+              <FooterColumns chrome={chrome} />
             </Stack>
             <Divider tone="inverted" />
             <Stack gap="md">
@@ -40,29 +45,29 @@ export function SiteFooter() {
                     <PawPrint size={24} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="md" weight="semibold" tone="inverted">
-                    {siteBrand.label}
+                    {site.brand.label}
                   </Text>
                 </Stack>
                 <Stack direction="row" align="center" gap="sm">
                   <Text as="span" size="sm" tone="invertedMuted">
-                    {siteClosing.prefix}
+                    {site.closing.prefix}
                   </Text>
                   <Text as="span" tone="clayLight" ariaHidden>
                     <Heart size={16} weight="fill" aria-hidden="true" />
                   </Text>
                   <Text as="span" size="sm" tone="invertedMuted">
-                    {siteClosing.suffix}
+                    {site.closing.suffix}
                   </Text>
                 </Stack>
               </Stack>
               <Stack direction="responsive" justify="between" align="center" gap="sm">
                 <Text as="span" size="xs" tone="invertedMuted">
-                  {siteCopyright}
+                  {site.copyright}
                 </Text>
-                <FooterCredit />
+                <FooterCredit credit={footer.credit} />
               </Stack>
               <Text as="p" size="xs" tone="invertedMuted">
-                {footerStudyNotice}
+                {footer.studyNotice}
               </Text>
             </Stack>
           </Stack>

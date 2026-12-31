@@ -7,13 +7,17 @@ import { MediaFrame } from "@/components/ui/primitives/MediaFrame";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
-import { homeCta } from "@/features/home/data/home";
+import type { HomeCta as HomeCtaData } from "@/features/home/data/home";
 import { adoptionWhatsAppHref } from "@/lib/whatsapp";
 
-export function HomeCta() {
+type HomeCtaProps = {
+  cta: HomeCtaData;
+};
+
+export function HomeCta({ cta }: HomeCtaProps) {
   return (
     <MediaFrame
-      image={homeCta.image}
+      image={cta.image}
       layout="backdrop"
       minHeight="cta"
       rounded="none"
@@ -26,18 +30,18 @@ export function HomeCta() {
         <MotionReveal>
           <Stack gap="lg" align="center">
             <Heading level={2} tone="inverted" align="center">
-              {homeCta.title}
+              {cta.title}
             </Heading>
             <Text size="xl" tone="inverted" align="center">
-              {homeCta.description}
+              {cta.description}
             </Text>
             <Stack direction="responsive" gap="md" align="center" wrap>
               <Anchor href={adoptionWhatsAppHref()} variant="primary" size="lg" external>
                 <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-                {homeCta.primaryCta.label}
+                {cta.primaryCta.label}
               </Anchor>
-              <Link href={homeCta.secondaryCta.href} variant="outline" tone="dark" size="lg">
-                {homeCta.secondaryCta.label}
+              <Link href={cta.secondaryCta.href} variant="outline" tone="dark" size="lg">
+                {cta.secondaryCta.label}
               </Link>
             </Stack>
           </Stack>

@@ -6,32 +6,37 @@ import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
 import { Section } from "@/components/ui/primitives/Section";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { DogGridItem } from "@/features/dogs/components/DogGridItem";
-import { dogs } from "@/features/dogs/data/dogs";
-import { homeGallery } from "@/features/home/data/home";
+import type { HomeGallerySection } from "@/features/home/data/home";
+import type { Dog } from "@/types/dog";
 
-const galleryItems = dogs.map((dog, index) => ({
-  key: dog.id,
-  content: <DogGridItem dog={dog} delay={index * 0.05} layout="featured" />,
-}));
+type FeaturedDogsProps = {
+  dogs: Dog[];
+  gallery: HomeGallerySection;
+};
 
-export function FeaturedDogs() {
+export function FeaturedDogs({ dogs, gallery }: FeaturedDogsProps) {
+  const galleryItems = dogs.map((dog, index) => ({
+    key: dog.id,
+    content: <DogGridItem dog={dog} delay={index * 0.05} layout="featured" />,
+  }));
+
   return (
-    <Section id={homeGallery.id} tone="plain" bottomCurve={{ tone: "ink", shape: "wave" }}>
+    <Section id={gallery.id} tone="plain" bottomCurve={{ tone: "ink", shape: "wave" }}>
       <Container>
         <Stack gap="lg">
           <MotionReveal direction="scale">
             <SectionHeading
-              eyebrow={homeGallery.eyebrow}
-              title={homeGallery.title}
-              description={homeGallery.description}
+              eyebrow={gallery.eyebrow}
+              title={gallery.title}
+              description={gallery.description}
               align="center"
             />
           </MotionReveal>
-          <Carousel items={galleryItems} label={homeGallery.title} perView="three" gap="md" />
+          <Carousel items={galleryItems} label={gallery.title} perView="three" gap="md" />
           <MotionReveal>
             <Stack align="center">
-              <Link href={homeGallery.cta.href} variant="outline" size="lg">
-                {homeGallery.cta.label}
+              <Link href={gallery.cta.href} variant="outline" size="lg">
+                {gallery.cta.label}
               </Link>
             </Stack>
           </MotionReveal>

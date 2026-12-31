@@ -6,8 +6,8 @@ import { AdoptionPage } from "@/features/adoption/components/AdoptionPage";
 vi.mock("motion/react", async () => await import("@/test-utils/motion-mock"));
 
 describe("AdoptionPage component", () => {
-  it("renders a single h1 with hero image and copy", () => {
-    render(<AdoptionPage />);
+  it("renders a single h1 with hero image and copy", async () => {
+    render(await AdoptionPage());
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
@@ -20,8 +20,8 @@ describe("AdoptionPage component", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the three numbered adoption steps", () => {
-    render(<AdoptionPage />);
+  it("renders the three numbered adoption steps", async () => {
+    render(await AdoptionPage());
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Como funciona a adoção" }),
@@ -36,8 +36,8 @@ describe("AdoptionPage component", () => {
     });
   });
 
-  it("renders the responsible adoption guidance section with commitments", () => {
-    render(<AdoptionPage />);
+  it("renders the responsible adoption guidance section with commitments", async () => {
+    render(await AdoptionPage());
 
     expect(screen.getByText("Sobre a ONG")).toBeInTheDocument();
     expect(
@@ -52,8 +52,8 @@ describe("AdoptionPage component", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Cuidado contínuo" })).toBeInTheDocument();
   });
 
-  it("links guidance and final CTAs to ONG and dogs routes", () => {
-    render(<AdoptionPage />);
+  it("links guidance and final CTAs to ONG and dogs routes", async () => {
+    render(await AdoptionPage());
 
     expect(screen.getByRole("link", { name: "Conhecer a ONG" })).toHaveAttribute("href", "/ong");
     expect(

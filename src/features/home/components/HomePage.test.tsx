@@ -17,9 +17,11 @@ beforeEach(() => {
   resetSwiperInstances();
 });
 
+const renderHome = async () => render(await HomePage());
+
 describe("HomePage component", () => {
-  it("renders a single h1, a single bare hero badge without the old ONG label and section anchors in order", () => {
-    const { container } = render(<HomePage />);
+  it("renders a single h1, a single bare hero badge without the old ONG label and section anchors in order", async () => {
+    const { container } = await renderHome();
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
@@ -42,8 +44,8 @@ describe("HomePage component", () => {
     expect(sectionIds).toEqual(["caes", "ong", "adocao"]);
   });
 
-  it("links every home CTA to its route and WhatsApp", () => {
-    render(<HomePage />);
+  it("links every home CTA to its route and WhatsApp", async () => {
+    await renderHome();
 
     expect(screen.getByRole("link", { name: "Ver cães para adoção" })).toHaveAttribute(
       "href",
@@ -73,8 +75,8 @@ describe("HomePage component", () => {
     });
   });
 
-  it("renders the four NGO stats with final values and labels", () => {
-    render(<HomePage />);
+  it("renders the four NGO stats with final values and labels", async () => {
+    await renderHome();
 
     ["+45", "+320", "12", "80+"].forEach((value) => {
       expect(screen.getByText(value)).toBeInTheDocument();
@@ -89,8 +91,8 @@ describe("HomePage component", () => {
     });
   });
 
-  it("renders all twelve gallery cards linked to their profiles", () => {
-    render(<HomePage />);
+  it("renders all twelve gallery cards linked to their profiles", async () => {
+    await renderHome();
 
     expect(screen.getAllByRole("article")).toHaveLength(12);
     const profileLinks = screen
@@ -110,8 +112,8 @@ describe("HomePage component", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the statement band and the final CTA copy", () => {
-    render(<HomePage />);
+  it("renders the statement band and the final CTA copy", async () => {
+    await renderHome();
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Cada adoção transforma duas vidas." }),

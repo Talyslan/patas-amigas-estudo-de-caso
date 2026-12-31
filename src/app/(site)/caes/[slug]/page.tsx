@@ -1,40 +1,41 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DogDetailPage } from "@/features/dogs/components/DogDetailPage";
-import { dogSlugs, dogs, getDogBySlug } from "@/features/dogs/data/dogs";
-import { dogNotFoundTitle, siteName } from "@/features/shell/data/site";
+import { dogService, siteService } from "@/services";
 
 type DogPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return dogSlugs.map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const slugs = await dogService.listSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: DogPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dog = getDogBySlug(slug);
+  const [detail, site] = await Promise.all([
+    dogService.getDetailPageData(slug),
+    siteService.getSite(),
+  ]);
 
-  if (!dog) {
-    return { title: dogNotFoundTitle };
+  if (!detail) {
+    return { title: site.dogNotFoundTitle };
   }
 
   return {
-    title: `${dog.name} — ${siteName}`,
-    description: dog.description,
+    title: `${detail.dog.name} — ${site.name}`,
+    description: detail.dog.description,
   };
 }
 
 export default async function DogPage({ params }: DogPageProps) {
   const { slug } = await params;
-  const dog = getDogBySlug(slug);
+  const detail = await dogService.getDetailPageData(slug);
 
-  if (!dog) {
+  if (!detail) {
     notFound();
   }
 
-  const related = dogs.filter((candidate) => candidate.slug !== dog.slug);
-
-  return <DogDetailPage dog={dog} related={related} />;
+  return <DogDetailPage dog={detail.dog} related={detail.related} copy={detail.copy} />;
 }

@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RelatedDogs } from "@/features/dogs/components/RelatedDogs";
-import { dogs } from "@/features/dogs/data/dogs";
+import { dogDetailCopy, dogs } from "@/features/dogs/data/dogs";
 import { resetSwiperInstances, swiperInstances } from "@/test-utils/swiper-mock";
 
 vi.mock("motion/react", async () => await import("@/test-utils/motion-mock"));
@@ -18,7 +18,7 @@ beforeEach(() => {
 
 describe("RelatedDogs component", () => {
   it("renders eleven compact related cards in a five-per-view carousel", () => {
-    render(<RelatedDogs dogs={related} />);
+    render(<RelatedDogs dogs={related} title={dogDetailCopy.relatedTitle} />);
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Outros cães para conhecer" }),

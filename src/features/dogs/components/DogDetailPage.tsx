@@ -13,24 +13,25 @@ import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
 import { DogFacts } from "@/features/dogs/components/DogFacts";
 import { RelatedDogs } from "@/features/dogs/components/RelatedDogs";
-import { dogDetailCopy } from "@/features/dogs/data/dogs";
 import { adoptionWhatsAppHref } from "@/lib/whatsapp";
+import type { DogDetailCopy } from "@/services/DogService";
 import type { Dog } from "@/types/dog";
 
 type DogDetailPageProps = {
   dog: Dog;
   related: Dog[];
+  copy: DogDetailCopy;
 };
 
-export function DogDetailPage({ dog, related }: DogDetailPageProps) {
+export function DogDetailPage({ dog, related, copy }: DogDetailPageProps) {
   return (
     <Section tone="plain" spacing="compact">
       <Container>
         <Stack gap="xl">
           <Stack direction="row" justify="start">
-            <Link href={dogDetailCopy.backLink.href} variant="subtle">
+            <Link href={copy.backLink.href} variant="subtle">
               <ArrowLeft size={16} aria-hidden="true" />
-              {dogDetailCopy.backLink.label}
+              {copy.backLink.label}
             </Link>
           </Stack>
           <SplitLayout
@@ -85,17 +86,17 @@ export function DogDetailPage({ dog, related }: DogDetailPageProps) {
                     external
                   >
                     <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-                    {dogDetailCopy.adoptCtaLabel}
+                    {copy.adoptCtaLabel}
                   </Anchor>
-                  <Link href={dogDetailCopy.secondaryCta.href} variant="outline" size="lg">
-                    {dogDetailCopy.secondaryCta.label}
+                  <Link href={copy.secondaryCta.href} variant="outline" size="lg">
+                    {copy.secondaryCta.label}
                   </Link>
                 </Stack>
               </Stack>
             </MotionReveal>
           </SplitLayout>
           <Divider />
-          <RelatedDogs dogs={related} />
+          <RelatedDogs dogs={related} title={copy.relatedTitle} />
         </Stack>
       </Container>
     </Section>

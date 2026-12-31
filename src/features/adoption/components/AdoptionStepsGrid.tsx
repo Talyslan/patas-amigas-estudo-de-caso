@@ -3,7 +3,7 @@ import { ChatCircleText, ClipboardText, HouseLine } from "@phosphor-icons/react/
 import { AdoptionStepCard } from "@/components/ui/components/AdoptionStepCard";
 import { Grid } from "@/components/ui/primitives/Grid";
 import { MotionReveal } from "@/components/ui/primitives/MotionReveal";
-import { adoptionSteps, type AdoptionIconKey } from "@/features/adoption/data/adoption";
+import type { AdoptionIconKey, AdoptionStep } from "@/features/adoption/data/adoption";
 
 const stepIcons: Record<AdoptionIconKey, ReactNode> = {
   clipboard: <ClipboardText size={24} weight="fill" aria-hidden="true" />,
@@ -12,15 +12,16 @@ const stepIcons: Record<AdoptionIconKey, ReactNode> = {
 };
 
 type AdoptionStepsGridProps = {
+  steps: AdoptionStep[];
   limit?: number;
 };
 
-export function AdoptionStepsGrid({ limit }: AdoptionStepsGridProps) {
-  const steps = typeof limit === "number" ? adoptionSteps.slice(0, limit) : adoptionSteps;
+export function AdoptionStepsGrid({ steps, limit }: AdoptionStepsGridProps) {
+  const visibleSteps = typeof limit === "number" ? steps.slice(0, limit) : steps;
 
   return (
     <Grid cols="three" gap="md">
-      {steps.map((step, index) => (
+      {visibleSteps.map((step, index) => (
         <MotionReveal key={step.step} fill delay={index * 0.1}>
           <AdoptionStepCard
             step={step.step}

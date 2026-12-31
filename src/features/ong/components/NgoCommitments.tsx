@@ -5,18 +5,19 @@ import { Paper } from "@/components/ui/primitives/Paper";
 import { Stack } from "@/components/ui/primitives/Stack";
 import { Text } from "@/components/ui/primitives/Text";
 import { NgoIcon } from "@/features/ong/components/NgoIcon";
-import { ngoCommitments } from "@/features/ong/data/ngo";
+import type { NgoCommitment } from "@/features/ong/data/ngo";
 
 type NgoCommitmentsProps = {
+  commitments: NgoCommitment[];
   tone?: "light" | "dark";
 };
 
-export function NgoCommitments({ tone = "light" }: NgoCommitmentsProps) {
+export function NgoCommitments({ commitments, tone = "light" }: NgoCommitmentsProps) {
   const isDark = tone === "dark";
 
   return (
     <Grid cols="two" gap="md">
-      {ngoCommitments.map((item, index) => (
+      {commitments.map((item, index) => (
         <MotionReveal key={item.id} fill delay={index * 0.08}>
           <Paper tone={isDark ? "dark" : "default"} padding="lg" height="full">
             <Stack gap="md">

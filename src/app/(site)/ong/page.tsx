@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { NgoPage } from "@/features/ong/components/NgoPage";
-import { ngoContent } from "@/features/ong/data/ngo";
-import { siteName } from "@/features/shell/data/site";
+import { ngoService, siteService } from "@/services";
 
-export const metadata: Metadata = {
-  title: `A ONG — ${siteName}`,
-  description: ngoContent.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [ngo, site] = await Promise.all([ngoService.getPageData(), siteService.getSite()]);
+
+  return {
+    title: `A ONG — ${site.name}`,
+    description: ngo.content.description,
+  };
+}
 
 export default function OngPage() {
   return <NgoPage />;

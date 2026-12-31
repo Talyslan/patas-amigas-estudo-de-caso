@@ -5,17 +5,30 @@ import { NotFoundPage } from "@/features/shell/components/NotFoundPage";
 import { SiteFooter } from "@/features/shell/components/SiteFooter";
 import { SiteHeaderNav } from "@/features/shell/components/SiteHeaderNav";
 import { SiteLocationBand } from "@/features/shell/components/SiteLocationBand";
+import { siteService } from "@/services";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const [chrome, notFound] = await Promise.all([
+    siteService.getChrome(),
+    siteService.getNotFound(),
+  ]);
+
   return (
     <Stack gap="none">
-      <NotFoundDocumentTitle />
-      <SiteHeaderNav />
+      <NotFoundDocumentTitle
+        siteTitle={notFound.siteTitle}
+        dogNotFoundTitle={notFound.dogNotFoundTitle}
+      />
+      <SiteHeaderNav
+        brand={chrome.site.brand}
+        primaryNav={chrome.navigation.primaryNav}
+        headerCta={chrome.navigation.headerCta}
+      />
       <Main>
-        <NotFoundPage />
+        <NotFoundPage copy={notFound.copy} image={notFound.image} />
       </Main>
-      <SiteLocationBand />
-      <SiteFooter />
+      <SiteLocationBand contact={chrome.contact} />
+      <SiteFooter chrome={chrome} />
     </Stack>
   );
 }

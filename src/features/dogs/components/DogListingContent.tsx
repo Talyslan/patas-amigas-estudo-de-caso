@@ -7,15 +7,18 @@ import { Stack } from "@/components/ui/primitives/Stack";
 import { DogFilters } from "@/features/dogs/components/DogFilters";
 import { DogResults } from "@/features/dogs/components/DogResults";
 import { DogSearchForm } from "@/features/dogs/components/DogSearchForm";
-import { dogListingCopy, dogs } from "@/features/dogs/data/dogs";
+import type { DogListingCopy } from "@/features/dogs/data/dog-copy";
 import type { DogListParams } from "@/features/dogs/lib/dog-params";
 import { DOG_RESULTS_ID } from "@/features/dogs/lib/results-anchor";
+import type { Dog } from "@/types/dog";
 
 type DogListingContentProps = {
   params: DogListParams;
+  dogs: Dog[];
+  copy: DogListingCopy;
 };
 
-export function DogListingContent({ params }: DogListingContentProps) {
+export function DogListingContent({ params, dogs, copy }: DogListingContentProps) {
   return (
     <Section id={DOG_RESULTS_ID} tone="plain" spacing="tight">
       <Container>
@@ -33,7 +36,7 @@ export function DogListingContent({ params }: DogListingContentProps) {
           <Stack gap="lg">
             <MotionReveal immediate>
               <Heading level={2} srOnly>
-                {dogListingCopy.resultsHeading}
+                {copy.resultsHeading}
               </Heading>
             </MotionReveal>
             <DogResults dogs={dogs} params={params} />

@@ -13,8 +13,8 @@ beforeEach(() => {
 });
 
 describe("root not-found route", () => {
-  it("renders header, 404 content, location band and footer once", () => {
-    render(<NotFound />);
+  it("renders header, 404 content, location band and footer once", async () => {
+    render(await NotFound());
 
     expect(screen.getAllByRole("banner")).toHaveLength(1);
     expect(screen.getAllByRole("main")).toHaveLength(1);

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/features/home/components/HomePage";
-import { siteMetadata } from "@/features/shell/data/site";
+import { siteService } from "@/services";
 
-export const metadata: Metadata = {
-  title: siteMetadata.title,
-  description: siteMetadata.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return siteService.getMetadata();
+}
 
 export default function Page() {
   return <HomePage />;

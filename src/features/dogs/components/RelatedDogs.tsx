@@ -3,14 +3,14 @@ import { DogCard } from "@/components/ui/components/DogCard";
 import { SectionHeading } from "@/components/ui/components/SectionHeading";
 import { Carousel } from "@/components/ui/primitives/Carousel";
 import { Stack } from "@/components/ui/primitives/Stack";
-import { dogDetailCopy } from "@/features/dogs/data/dogs";
 import type { Dog } from "@/types/dog";
 
 type RelatedDogsProps = {
   dogs: Dog[];
+  title: string;
 };
 
-export function RelatedDogs({ dogs }: RelatedDogsProps) {
+export function RelatedDogs({ dogs, title }: RelatedDogsProps) {
   const items = dogs.map((dog) => ({
     key: dog.slug,
     content: (
@@ -25,8 +25,8 @@ export function RelatedDogs({ dogs }: RelatedDogsProps) {
 
   return (
     <Stack gap="lg">
-      <SectionHeading title={dogDetailCopy.relatedTitle} align="center" />
-      <Carousel items={items} label={dogDetailCopy.relatedTitle} perView="five" gap="md" />
+      <SectionHeading title={title} align="center" />
+      <Carousel items={items} label={title} perView="five" gap="md" />
     </Stack>
   );
 }

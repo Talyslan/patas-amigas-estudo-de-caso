@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DogListingRoute } from "@/features/dogs/components/DogListingRoute";
+import { dogListingCopy, dogs } from "@/features/dogs/data/dogs";
 import { resetFavoritesStore } from "@/test-utils/favorites";
 import { redirectMock, useSearchParamsMock } from "@/test-utils/navigation-mock";
 import { resetSwiperInstances } from "@/test-utils/swiper-mock";
@@ -23,7 +24,7 @@ describe("DogListingRoute component", () => {
   it("renders the listing from the current canonical search params", () => {
     useSearchParamsMock.mockReturnValue(new URLSearchParams("q=bolinha"));
 
-    render(<DogListingRoute />);
+    render(<DogListingRoute dogs={dogs} copy={dogListingCopy} />);
 
     expect(screen.getByRole("searchbox", { name: "Buscar cães" })).toHaveValue("bolinha");
     expect(screen.getByRole("status")).toHaveTextContent("1 cão encontrado");
@@ -36,7 +37,9 @@ describe("DogListingRoute component", () => {
       throw new Error("NEXT_REDIRECT");
     });
 
-    expect(() => render(<DogListingRoute />)).toThrow("NEXT_REDIRECT");
+    expect(() => render(<DogListingRoute dogs={dogs} copy={dogListingCopy} />)).toThrow(
+      "NEXT_REDIRECT",
+    );
     expect(redirectMock).toHaveBeenCalledWith("/caes?q=rex&porte=grande");
   });
 });

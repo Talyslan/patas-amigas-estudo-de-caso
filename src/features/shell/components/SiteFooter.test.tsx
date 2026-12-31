@@ -2,10 +2,13 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SiteFooter } from "@/features/shell/components/SiteFooter";
+import { siteService } from "@/services";
+
+const renderFooter = async () => render(<SiteFooter chrome={await siteService.getChrome()} />);
 
 describe("SiteFooter component", () => {
-  it("renders a single compact contentinfo with statement, brand and closing copy", () => {
-    const { container } = render(<SiteFooter />);
+  it("renders a single compact contentinfo with statement, brand and closing copy", async () => {
+    const { container } = await renderFooter();
 
     expect(screen.getAllByRole("contentinfo")).toHaveLength(1);
     const footer = screen.getByRole("contentinfo");
@@ -31,8 +34,8 @@ describe("SiteFooter component", () => {
     expect(within(footer).queryByRole("button")).toBeNull();
   });
 
-  it("renders no dog images and no CTA band links", () => {
-    const { container } = render(<SiteFooter />);
+  it("renders no dog images and no CTA band links", async () => {
+    const { container } = await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).queryByRole("img")).toBeNull();
@@ -47,8 +50,8 @@ describe("SiteFooter component", () => {
     expect(exploreNav.contains(adoptLinks[0])).toBe(true);
   });
 
-  it("renders exactly five footer columns", () => {
-    render(<SiteFooter />);
+  it("renders exactly five footer columns", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     const headings = within(footer)
@@ -59,8 +62,8 @@ describe("SiteFooter component", () => {
     expect(within(footer).queryByText(/localização/i)).toBeNull();
   });
 
-  it("renders the Explorar navigation with the four site routes", () => {
-    render(<SiteFooter />);
+  it("renders the Explorar navigation with the four site routes", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     const nav = within(footer).getByRole("navigation", {
@@ -78,8 +81,8 @@ describe("SiteFooter component", () => {
     ]);
   });
 
-  it("renders contact links and hours without address or location column", () => {
-    render(<SiteFooter />);
+  it("renders contact links and hours without address or location column", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     expect(
@@ -94,8 +97,8 @@ describe("SiteFooter component", () => {
     expect(within(footer).queryByText("Horários e localização")).toBeNull();
   });
 
-  it("renders external social links with handles, new-tab note and secure attributes", () => {
-    render(<SiteFooter />);
+  it("renders external social links with handles, new-tab note and secure attributes", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     const nav = within(footer).getByRole("navigation", {
@@ -123,8 +126,8 @@ describe("SiteFooter component", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the commitment bare badge with icon and description", () => {
-    render(<SiteFooter />);
+  it("renders the commitment bare badge with icon and description", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     const badge = within(footer).getByText("Adoção responsável");
@@ -136,8 +139,8 @@ describe("SiteFooter component", () => {
     expect(within(footer).getByText("Castração, vacinação e acompanhamento")).toBeInTheDocument();
   });
 
-  it("renders the compact credit linking Talyslan Canabarro site", () => {
-    render(<SiteFooter />);
+  it("renders the compact credit linking Talyslan Canabarro site", async () => {
+    await renderFooter();
 
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText("Criado por")).toBeInTheDocument();
