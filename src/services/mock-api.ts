@@ -1,10 +1,7 @@
-const readDelay = (): number => {
-  const value = Number(process.env.NEXT_PUBLIC_MOCK_API_DELAY_MS ?? "0");
-  return Number.isFinite(value) && value > 0 ? value : 0;
-};
+import { env } from "@/config/env";
 
 export async function mockApiResponse<T>(data: T): Promise<T> {
-  const delay = readDelay();
+  const delay = env.NEXT_PUBLIC_MOCK_API_DELAY_MS;
   if (delay > 0) {
     await new Promise((resolve) => setTimeout(resolve, delay));
   }

@@ -1,16 +1,10 @@
-const readBasePath = (): string => {
-  const value = process.env.NEXT_PUBLIC_BASE_PATH?.trim();
-  if (!value || value === "/") {
-    return "";
-  }
-  return value.endsWith("/") ? value.slice(0, -1) : value;
-};
+import { env } from "@/config/env";
 
 export function withBasePath(path: string): string {
   if (!path.startsWith("/") || path.startsWith("//")) {
     return path;
   }
-  const basePath = readBasePath();
+  const basePath = env.NEXT_PUBLIC_BASE_PATH;
   if (!basePath || path === basePath || path.startsWith(`${basePath}/`)) {
     return path;
   }
